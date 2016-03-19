@@ -120,40 +120,58 @@ If you pass a function expression (or bound function expression) as callback to 
 如果你传入一个函数表达式（或约​​束函数表达式）作为分割点的回调函数，webpack自动将该表达式内用到的依赖都放进该块。
 
 ## Chunk optimization
+## 块优化
 
 If two chunks contain the same modules, they are merged into one. This can cause chunks to have multiple parents.
 
+如果两个块包含同一个模块，它们会被合成一个，这会导致块有很多父模块。
+
 If a module is available in all parents of a chunk, it's removed from that chunk.
+
+如果一个模块在一个块的所有父模块可用，它将被移出该块。
 
 If a chunk contains all modules of another chunk, this is stored. It fulfills multiple chunks.
 
-
+如果一个块包含另一个块的所有模块，仍会被存储。因为可能被多个块依赖。[此处翻译不确定]
 
 ## Chunk loading
+## 块的加载
 
 Depending on the configuration option `target` a runtime logic for chunk loading is added to the bundle. I. e. for the `web` target chunks are loaded via jsonp. A chunk is only loaded once and parallel requests are merged into one. The runtime checks for loaded chunks whether they fulfill multiple chunks.
 
+根据配置选项`target`，块加载的运行时逻辑会被加入到打包文件。例如，对于选项值为`web`时，块是通过JSONP来加载的。一个块只会被加载一次，并行的请求会被合并成一个。运行时会检查加载了的块是否满足多个块的依赖。
 
 
 ## Chunk types
+## 块类型
 
 ### Entry chunk
+### 入口块
 
 An entry chunk contains the runtime plus a bunch of modules. If the chunk contains the module `0` the runtime executes it. If not, it waits for chunks that contains the module `0` and executes it (every time when there is a chunk with a module `0`).
 
+一个入口块包含了运行时再加上一堆模块。如果该块包含编号为`0`的模块，运行时会将其执行。如果没有，它会等待包含编号为`0`的模块并将其执行（每当有一个编号为`0`的模块）
+
 ### Normal chunk
+### 普通块
 
 A normal chunk contains no runtime. It only contains a bunch of modules. The structure depends on the chunk loading algorithm. I. e. for jsonp the modules are wrapped in a jsonp callback function. The chunk also contains a list of chunk id that it fulfills.
 
+一个正常的块不包含运行时。它只包含一堆模块。其结构取决于块加载算法。例如，对于JSONP的模块，会被封装进一个JSONP的回调函数内。这类块还包含一个列表，存储其它依赖于该块的块的id。
+
 ### Initial chunk (non-entry)
+### 初始块(非入口)
 
 An initial chunk is a normal chunk. The only difference is that optimization treats it as more important because it counts toward the initial loading time (like entry chunks). That chunk type can occur in combination with the `CommonsChunkPlugin`.
 
-
+初始块是一个普通的块。唯一的区别是，优化模块对其更为重视，因为它会计算初始加载时间（像入口块一样）。这种块的类型会出现在与`CommonsChunkPlugin`的结合使用。
 
 ## Split app and vendor code
+## 分离应用与库代码
 
 To split your app into 2 files, say `app.js` and `vendor.js`, you can `require` the vendor files in `vendor.js`. Then pass this name to the `CommonsChunkPlugin` as shown below.
+
+要想将你的应用分成两个文件，譬如说`app.js` 和 `vendor.js`，你可以在`vendor.js`中`require`那些库代码，然后将该文件名传给`CommonsChunkPlugin`（如下所示）。
 
 ``` javascript
 var webpack = require("webpack");
@@ -174,7 +192,10 @@ module.exports = {
 
 This will remove all modules in the `vendor` chunk from the `app` chunk. The `bundle.js` will now contain just your app code, without any of its dependencies. These are in `vendor.bundle.js`.
 
+这会移除`app`块中所有在`vendor`块出现的模块。`bundle.js`现在只会包含你的应用代码，没有任何依赖库模块。依赖的库模块都在`vendor.bundle.js`中。
+
 In your HTML page load `vendor.bundle.js` before `bundle.js`.
+在你的HTML页面中，加载`bundle.js`前先加载`vendor.bundle.js`
 
 ``` html
 <script src="vendor.bundle.js"></script>
@@ -184,12 +205,18 @@ In your HTML page load `vendor.bundle.js` before `bundle.js`.
 
 
 ## Multiple entry chunks
+## 多个入口块
 
 It's possible to [[configure | configuration]] multiple entry points that will result in multiple entry chunks. The entry chunk contains the runtime and there must only be one runtime on a page (there are exceptions).
 
+可以[[configure | configuration]]多个入口点来生成多个入口块。入口块包含了运行时，而且一个页面必须只有一个运行时（存在例外情况）
+
 ### Running multiple entry points
+### 运行多个入口点
 
 With the `CommonsChunkPlugin` the runtime is moved to the commons chunk. The entry points are now in initial chunks. While only one initial chunk can be loaded, multiple entry chunks can be loaded. This exposes the possibility to run multiple entry points in a single page.
+
+使用`CommonsChunkPlugin`时，运行时被移到公共块。然后入口点位于初始块。只会有一个初始块被加载，但可以加载多个入口块。这提供了在一个页面运行多个入口点的可能性。
 
 Example:
 
@@ -211,25 +238,30 @@ module.exports = {
 
 
 ## Commons chunk
+## 公共块
 
 The `CommonsChunkPlugin` can move modules that occur in multiple entry chunks to a new entry chunk (the commons chunk). The runtime is moved to the commons chunk too. This means the old entry chunks are initial chunks now. See all options in the [[list of plugins]].
 
+`CommonsChunkPlugin`可以将在多个入口块出现的模块移到另一个入口块（公共块）。运行时也被移到公共块。这意味着旧的入口块现在是初始块了。请参见[[list of plugins]]中所有选项。
 
-
-## Optimization 
+## Optimization
+## 优化
 
 There are optimizing plugins that can merge chunks depending on specific criteria. See [[list of plugins]].
+
+有些优化插件可根据特定标准用来合并块。参见[[list of plugins]]
 
 * `LimitChunkCountPlugin`
 * `MinChunkSizePlugin`
 * `AggressiveMergingPlugin`
 
 
-
 ## Named chunks
+## 具名块
 
 The `require.ensure` function accepts an additional 3rd parameter. This must be a string. If two split point pass the same string they use the same chunk.
 
+`require.ensure`函数可额外接受第三个参数。这必须是一个字符串。如果两个分割点传递相同的字符串，它们将使用相同的块。
 
 
 ## `require.include`
@@ -239,6 +271,8 @@ require.include(request)
 ```
 
 `require.include` is a webpack specific function that adds a module to the current chunk, but doesn't evaluate it (The statement is removed from the bundle).
+
+`require.include`是webpack的一个特定方法，用来添加一个模块到当前块，但不执行（打包文件中该调用代码被移除了）
 
 Example:
 
@@ -257,7 +291,7 @@ require.ensure([], function(require) {
 
 `require.include` can be useful if a module is in multiple child chunks. A `require.include` in the parent would include the module and the instances of the modules in the child chunks would disappear.
 
-
+如果一个模块存在于多个子块中，`require.include`可能是有用的。父块中出现的`require.include`会导致包含该模块，而该模块会从子块中消失。
 
 ## Examples
 
@@ -271,3 +305,5 @@ require.ensure([], function(require) {
 * [multiple commons chunks](https://github.com/webpack/webpack/tree/master/examples/multiple-commons-chunks)
 
 For a running demo see the [example-app](http://webpack.github.io/example-app/). Check Network in DevTools.
+
+运行中的示例可参见[example-app](http://webpack.github.io/example-app/)。并打开DevTools中的Network面板。
