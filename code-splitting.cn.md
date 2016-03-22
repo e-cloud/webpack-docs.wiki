@@ -12,14 +12,14 @@ It's an opt-in feature. You can define split points in your code base. Webpack t
 
 To clarify a common misunderstanding: Code Splitting is not just about extracting common code into a shared chunk. The more notable feature is that Code Splitting can be used to split code into an **on demand** loaded chunk. This can keep the initial download small and downloads code on demand when requested by the application.
 
-澄清一个常见误解：代码分割不只是提取公共代码到共享块。更值得关注的特点是，代码分割可用于将代码分成一个**按需加载**块。这可以保证初始下载流量小，并在应用请求时按需加载代码。
+澄清一个常见误解：代码分割不只是提取公共代码到共享块。更值得关注的特点是，代码分割可用于将代码分成一个**按需加载**的块。这可以保证初始下载流量小，并在应用请求时按需加载其他代码。
 
 ## Defining a split point
 ## 定义分割点
 
 AMD and CommonJs specify different methods to load code on demand. Both are supported and act as split points:
 
-AMD和CommonJS定义了不同的方法来按需加载代码。两者都被支持，并视作分割点：
+AMD和CommonJS定义了不同的方法来按需加载代码。两者都被支持，也作为分割点的存在形式：
 
 ### CommonJs: `require.ensure`
 

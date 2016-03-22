@@ -1,10 +1,10 @@
 AMD (Asynchronous Module Definition) was the response to those who thought the CommonJS Module system was not ready for the browser because its nature was synchronous.
 
-部分开发者认为，CommonJS模块系统的本质是同步的，因此其尚不适用于浏览器环境。AMD (异步模块定义)则是他们认同的解决方案。
+部分开发者认为，CommonJS模块系统的本质是同步的，因此其尚不适用于浏览器环境。AMD (异步模块定义)则是他们的回应。
 
 AMD specifies a standard for modular JavaScript such that modules can load their dependencies asynchronously, solving the problems associated with synchronous loading.
 
-AMD 定义了一套Javascript模块化的标准，使模块可以异步加载其依赖，以解决异步加载的相关问题。
+AMD 定义了一套Javascript模块化的标准，使模块可以异步加载其依赖，以解决同步加载的相关问题。
 
 ## Specification 规范
 
