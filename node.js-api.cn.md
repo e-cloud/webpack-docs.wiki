@@ -205,4 +205,3 @@ compiler.run(function(err, stats) {
   var fileContent = fs.readFileSync("...");
 });
 ```
-
