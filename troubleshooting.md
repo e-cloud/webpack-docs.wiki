@@ -25,6 +25,13 @@ module.exports = {
 
 ## webpack doesn't recompile on change while watching
 
+### File changes are being seen, just no files are being updated
+Verify that webpack is not being notified of changes by running with the --progress flag. If progress shows on save but no files are output, it is likely a configuration issue, not a file watching issue.
+
+```
+webpack --watch --progress
+```
+
 ### Not enough watchers
 
 Verify that if you have enough available watchers in your system. If this value is too low, the file watcher in Webpack won't recognize the changes:

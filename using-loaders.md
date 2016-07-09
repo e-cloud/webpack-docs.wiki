@@ -6,11 +6,11 @@ For example, you can use loaders to tell webpack to load CoffeeScript or JSX.
 
 ## Loader features
 
-* Loaders can be chained. They are applied in a pipeline to the resource. The final loader is expected to return JavaScript, the others can return arbitrary format (which is passed to the next loader)
-* Loaders can be synchronous and asynchronous.
-* Loaders run in node.js and can do everything that's possible there.
+* Loaders can be chained. They are applied in a pipeline to the resource. The final loader is expected to return JavaScript; each other loader can return source in arbitrary format, which is passed to the next loader.
+* Loaders can be synchronous or asynchronous.
+* Loaders run in Node.js and can do everything that's possible there.
 * Loaders accept query parameters. This can be used to pass configuration to the loader.
-* Loaders can be bound to extension / RegExps in the configuration.
+* Loaders can be bound to extensions / RegExps in the configuration.
 * Loaders can be published / installed through `npm`.
 * Normal modules can export a loader in addition to the normal `main` via `package.json` `loader`.
 * Loaders can access the configuration.

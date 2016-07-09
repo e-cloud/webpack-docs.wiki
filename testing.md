@@ -1,6 +1,6 @@
 There are two ways to test web applications:
 
-* In-browsers: You get a more realistic test, but you need some more complex infrastructure and the test usually take longer. You can test DOM access.
+* In-browsers: You get a more realistic test, but you need some more complex infrastructure and the tests usually take longer. You can test DOM access.
 * with node.js: You cannot test DOM access, but testing is usually faster.
 
 ## In-browser testing

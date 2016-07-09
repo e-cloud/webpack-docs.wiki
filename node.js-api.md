@@ -62,19 +62,31 @@ An instance of `Watching` has the following method:
 
 The `Stats` object exposes these methods:
 
-### `stats.hasErrors`
+### `stats.hasErrors()`
 
 Returns `true` if there were errors while compiling.
 
-### `stats.hasWarnings`
+### `stats.hasWarnings()`
 
 Returns `true` if there were warnings while compiling.
 
 ### `stats.toJson(options)`
 
-Return information as json object
+Return information as JSON object.
 
-You can specify the information by the `options` argument: (Boolean)
+There are a few different logging levels, pass these as `options` (e.g. `stats.toJson("verbose")):
+
+`"none"` (or `false`) output nothing
+
+`"errors-only"` only output when errors happen
+
+`"minimal"` only output when errors or a new compilation happen
+
+`"normal"` (or `true`) standard output
+
+`"verbose"` output all the information webpack has
+
+For more granular control, pass an object that can have these booleans set:
 
 `options.context` (string) context directory for request shortening
 
@@ -86,7 +98,7 @@ You can specify the information by the `options` argument: (Boolean)
 
 `options.assets` add assets information
 
-`options.chunks` add chunk information
+`options.chunks` add chunk information (setting this to `false` allows for a less verbose output)
 
 `options.chunkModules` add built modules information to chunk information
 
@@ -110,8 +122,6 @@ You can specify the information by the `options` argument: (Boolean)
 
 `options.assetsSort` (string) sort the assets by that field
 
-In `toJson` every flag defaults to `true` (except `chunkModules`). By default it's not sorted.
-
 Here is an [example of the resulting JSON](https://github.com/webpack/analyse/blob/master/app/pages/upload/example.json).
 
 > Note: If you want to extract the asset name for generating the HTML page, use the `assetsByChunkName` property, which contains an object mapping `chunkName` to asset name(s) (it's a string or an array of strings).
@@ -123,6 +133,21 @@ Returns a formatted string of the result.
 `options` are the same as `options` in `toJson`.
 
 `options.colors` With console colors
+
+This is an example of how `stats.toString` can be used:
+
+``` javascript
+var webpack = require("webpack");
+webpack({
+	// configuration
+}, function(err, stats) {
+        if (err) { throw new gutil.PluginError('webpack:build', err); }
+        gutil.log('[webpack:build]', stats.toString({
+            chunks: false, // Makes the build much quieter
+            colors: true
+        }));
+});
+```
 
 ## error handling
 

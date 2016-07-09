@@ -12,7 +12,7 @@ var path = require("path");
 var webpack = require("webpack");
 module.exports = {
 	resolve: {
-		root: [path.join(__dirname, "bower_components")]
+		modulesDirectories: ["web_modules", "node_modules", "bower_components"]
 	},
 	plugins: [
 		new webpack.ResolverPlugin(

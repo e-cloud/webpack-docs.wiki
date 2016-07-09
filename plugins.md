@@ -368,31 +368,34 @@ The assets are stored in `this.assets`.
 
 The assets has been optimized.
 
-#### `build-module`
+#### `build-module(module)`
 
 Before a module build has started.
 
 ```javascript
-compilation.plugin('build-module', function(){
+compilation.plugin('build-module', function(module){
     console.log('build module');
+    console.log(module);
 });
 ```
 
-#### `succeed-module`
+#### `succeed-module(module)`
 
 A module has been built successfully.
 ```javascript
-compilation.plugin('succeed-module', function(){
+compilation.plugin('succeed-module', function(module){
     console.log('succeed module');
+    console.log(module);
 });
 ```
 
-#### `failed-module`
+#### `failed-module(module)`
 
 The module build has failed.
 ```javascript
-compilation.plugin('failed-module', function(){
+compilation.plugin('failed-module', function(module){
     console.log('failed module');
+    console.log(module);
 });
 ```
 
@@ -511,7 +514,7 @@ Plugins are allowed to modify the object or to pass a new similar object to the 
 
 #### `after-resolve(data)` async waterfall
 
-After the factory has resolved the request. The `data` object has this properties:
+After the factory has resolved the request. The `data` object has these properties:
 
 * `request` The resolved request. It acts as an identifier for the NormalModule.
 * `userRequest` The request the user entered. It's resolved, but does not contain pre or post loaders.

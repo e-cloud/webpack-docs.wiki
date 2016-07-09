@@ -1,6 +1,6 @@
 | extension | semantic | loader examples |
 |-----------|----------|-----------------|
-| `.js` | returns module exports | nothing |
+| `.js` | returns module exports | `babel-loader` |
 | `.ts` | returns module exports | `ts-loader` |
 | `.coffee` | returns module exports | `coffee-loader`<br>`coffee-redux-loader` |
 | `.jsx` | returns module exports (react component) | `jsx-loader`<br>`react-hot-loader!jsx-loader` |

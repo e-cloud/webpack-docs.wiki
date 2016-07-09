@@ -33,7 +33,7 @@ The format of the query string is up to the loader, so check the loaders documen
 
 ## loaders by config
 
-Specifing loaders in each module request can be brittle and repetitive. Webpack provides a way to specify which loaders apply to different file types in your Webpack [[configuration]] file. Specifying loaders in the configuration is the recommended approach in most cases as it doesn't add any build specific syntax to the code, making it more reusable.
+Specifying loaders in each module request can be brittle and repetitive. Webpack provides a way to specify which loaders apply to different file types in your Webpack [[configuration]] file. Specifying loaders in the configuration is the recommended approach in most cases as it doesn't add any build specific syntax to the code, making it more reusable.
 
 ```javascript
 {
@@ -91,7 +91,7 @@ Using the `!!` and `-!` prefix to disable loaders is not recommended except from
 
 Writing a loader is pretty simple. A loader is just a file that exports a function. The compiler calls this function and passes the result of the previous loader or the resource file into it. The `this` context of the function is filled-in by the compiler with some useful methods that allow the loader to, among other things, change its invocation style to async or get query parameters. The first loader is passed one argument: the content of the resource file. The compiler expects a result from the last loader. The result should be a String or a Buffer (which is converted to a string), representing the JavaScript source code of the module. An optional SourceMap result (as JSON object) may also be passed.
 
-A single result can be returned in sync mode. For multiple result the `this.callback` must be called. In async mode `this.async()` must be called. It returns `this.callback` if async mode is allowed. Then the loader must return `undefined` and call the callback.
+A single result can be returned in sync mode. For multiple results the `this.callback` must be called. In async mode `this.async()` must be called. It returns `this.callback` if async mode is allowed. Then the loader must return `undefined` and call the callback.
 
 Errors can be thrown in sync mode or the `this.callback` can be called with the error.
 
@@ -306,7 +306,7 @@ addDependency(file: string)
 dependency(file: string) // shortcut
 ```
 
-Add a file as dependency of the loader result.
+Add a file as dependency of the loader result in order to make them watchable.
 
 ### `addContextDependency`
 
@@ -324,11 +324,11 @@ clearDependencies()
 
 Remove all dependencies of the loader result. Even initial dependencies and these of other loaders. Consider using `pitch`.
 
-### `values` (out)
+### `value`
 
-Pass values to the next loaders `inputValues`. If you know what your result exports if executed as module, set this value here (as a only element array).
+Pass values to the next loader. If you know what your result exports if executed as module, set this value here (as a only element array).
 
-### `inputValues`
+### `inputValue`
 
 Passed from the last loader. If you would execute the input argument as module, consider reading this variable for a shortcut (for performance).
 

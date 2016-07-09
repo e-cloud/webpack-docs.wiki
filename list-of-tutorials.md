@@ -1,5 +1,7 @@
 ## Books
 
+### [React Speed Coding - 2 chapters on Webpack for React](https://leanpub.com/reactspeedcoding)
+
 ### [Pro React - Webpack Appendix](http://www.pro-react.com/materials/appendixA/)
 
 ### [SurviveJS - Webpack and React](http://survivejs.com/)
@@ -11,6 +13,10 @@
 ### [Webpack 中文指南](http://zhaoda.net/webpack-handbook/)
 
 ## Articles
+
+### [webpack 실전 가이드](http://hyunseob.github.io/2016/04/03/webpack-practical-guide/)
+
+2016-04-03 @HyunSeob
 
 ### [Nitro Boost your workflow in Webpack](https://medium.com/@booleanhunter/webpack-for-the-fast-and-the-furious-bf8d3746adbd#.ptmeqb7gd)
 
@@ -181,6 +187,13 @@ A demonstration of implementing cache busting for client-side assets with Webpac
 
 ## Talks
 
+### [webpack: your final module bundler](http://jellybellydev.github.io/webpack-presentation) at [RomeJS User Group](http://www.meetup.com/it-IT/RomaJS/events/228251111/)
+* slide: http://jellybellydev.github.io/webpack-presentation
+* example: https://github.com/JellyBellyDev/webpack-examples
+* video: https://www.youtube.com/watch?v=mkcyvJNBPUk<br>
+
+2016-02-17 [@JellyBellyDev](https://twitter.com/JellyBellyDev)<br>
+
 ### [An Efficient Static Assets Pipeline with Webpack](https://www.youtube.com/watch?v=w1dAb_Umt8o)
 
 This talk explains how to use Webpack to build an efficient static assets pipeline. The [sample app](https://github.com/theasta/paris-webpack-react) and the [slides](https://speakerdeck.com/theasta/an-efficient-static-assets-pipeline-with-webpack) are available online.<br>
@@ -285,6 +298,10 @@ a collection of simple demos of Webpack
 ### [Learning Webpack](https://github.com/Code-by-practice/learning-webpack)
 
 This training kit has been developed to learn the basics of Webpack module bundler 
+
+### [WebPack For Single Page Project](https://github.com/huangshuwei/webpackForSPA)
+
+This is a simple single page project by webpack. Help you quickly start to learn webpack
 
 ---
 

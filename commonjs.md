@@ -7,10 +7,10 @@ those variables it wants to expose to the "universe",
 and also by defining those other modules required to 
 properly work.
 
-To achieve this CommonJS give you two tools:
+To achieve this CommonJS gives you two tools:
 
 1. the `require()` function, which allows to import a given module into the current scope.
-2. the `module` object, which allows to export something from the current scope.
+2. the `module` object, which allows you to export something from the current scope.
 
 The mandatory hello world example:
 

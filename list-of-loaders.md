@@ -21,13 +21,19 @@
 * [`render-placement`](https://github.com/zackify/render-placement-loader): Adds React.render to your component for you (not very practical in most cases)
 * [`xml`](https://github.com/gisikw/xml-loader): Loads XML as JSON.
 * [`svg-react`](https://github.com/jhamlet/svg-react-loader): Load SVG files as JSX-ified React.createClass declarations.
+* [`svg-url`](https://github.com/bhovhannes/svg-url-loader): Loads SVG file as utf-8 encoded data:URI string.
+* [`svg-as-symbol`](https://github.com/bhovhannes/svg-as-symbol-loader): Wraps content of root element of source SVG file  inside `symbol` element and returns resulting markup.
 * [`base64`](https://github.com/antelle/base64-loader): Loads file content as base64 string
 * [`ng-annotate`](https://github.com/huston007/ng-annotate-loader): A loader to annotate dependency injections in `Angular.js` applications.
 * [`node`](https://github.com/webpack/node-loader): Loads `.node` files that are produced using node-gyp.
 * [`required`](https://www.npmjs.com/package/required-loader): Require a whole directory of trees in bulk. Require JS, Import CSS and imports stuff in it.
 * [`icons`](https://www.npmjs.com/package/icons-loader) Generates iconfont from .svg files (uses gulp-iconfont)
+* [`markup-inline`](https://www.npmjs.com/package/markup-inline-loader) Inline SVGs to HTML. It's very useful when applying icon font or applying CSS animation to SVG.
 * [`block-loader`](https://www.npmjs.com/package/block-loader) Generic loader for rewriting only parts of files, based on content start/end delimiters.
 * [`bundler-configuration`](https://www.npmjs.com/package/bundler-configuration-loader) Bundler configuration loader, a tool to include bundler configuration in the resulting build.
+* [`console`](https://github.com/eedrah/console-loader): Prints the resolved require of webpack to the console.
+* [`solc`](https://github.com/uzyn/solc-loader): Compiles Solidity code (`.sol`) and returns JavaScript objects with Application Binary Interface (ABI) and bytecode ready for deployment to Ethereum.
+* [`web3`](https://github.com/uzyn/web3-loader): Deploys Ethereum VM bytecode and returns ready-to-use JS instances of deployed smart contracts. Also returns initialized Web3 object.
 
 ## packaging
 
@@ -44,6 +50,7 @@
 * [`react-hot`](https://github.com/gaearon/react-hot-loader): Allows to live-edit React components while keeping them mounted and preserving their state.
 * [`image`](https://github.com/tcoopman/image-webpack-loader): Compresses your images. Ideal to use together with `file` or `url`.
 * [`img`](https://github.com/thetalecrafter/img-loader): Load and compress images with imagemin.
+* [`base64-image`](https://www.npmjs.com/package/base64-image-loader): Load image as base64 string src
 * [`responsive`](https://github.com/herrstucki/responsive-loader): Create multiple resized images for use with `srcset` and CSS media queries
 * [`svgo`](https://github.com/pozadi/svgo-loader): Compresses SVG images using [svgo](https://github.com/svg/svgo) library
 * [`svg-sprite`](https://github.com/kisenka/webpack-svg-sprite-loader): Like style-loader but for SVG: it creates a single SVG sprite from a set of images, appends it to DOM and returns relative `symbol` url to be used with svg's `<use>`.
@@ -58,6 +65,9 @@
 * [`lzstring`](https://github.com/nickdeis/lzstring-loader) Compresses large strings inline using lz-string, and decompresses them at runtime
 * [`modernizr`](https://github.com/peerigon/modernizr-loader) Get your modernizr build bundled with webpack
 * [`s3`](https://github.com/benderTheCrime/s3-loader "s3-loader") Pull assets from s3 based on filename, path, and desired environment.
+* [`path-replace`](https://github.com/cvgellhorn/path-replace-loader) Replace a given base path with another path for dynamic module loading
+* [`react-intl`](https://github.com/danilobuerger/react-intl-loader) Loads react-intl locale data via `require.ensure`
+* [`font-subset`](https://github.com/dematerializer/font-subset-loader): Loads a transformed font resource that contains only a specified subset of glyphs with all other glyphs stripped out.
 
 ## dialects
 
@@ -104,6 +114,7 @@
 * [`ejs-html`](https://github.com/akim-mcmath/ejs-html-loader): Loads [EJS](http://ejs.co/) templates and returns generated HTML.
 * [`mustache`](https://github.com/deepsweet/mustache-loader): Pre-compiles Mustache templates with [Hogan.js](https://github.com/twitter/hogan.js) and returns a function
 * [`yaml`](https://github.com/okonet/yaml-loader): Converts YAML to JSON
+* [`react-markdown`](https://github.com/javiercf/react-markdown-loader): Compiles Markdown to a React Component using the markdown-parse parser
 * [`front-matter`](https://github.com/elliottsj/front-matter-loader): Extracts YAML frontmatter
 * [`markdown`](https://github.com/peerigon/markdown-loader): Compiles Markdown to HTML
 * [`remarkable`](https://github.com/unindented/remarkable-loader): Compiles Markdown to HTML using the Remarkable parser
@@ -134,19 +145,25 @@
 * [`style`](https://github.com/webpack/style-loader): Add exports of a module as style to DOM
 * [`isomorphic-style`](https://github.com/kriasoft/isomorphic-style-loader): Ad-hoc replacement to `style-loader` adding support of isomorphic apps and critical path CSS
 * [`css`](https://github.com/webpack/css-loader): Loads css file with resolved imports and returns css code
+* [`cess`](https://github.com/irom-io/cess-loader): Loads and compile cess file (css in es6 js) to css
 * [`less`](https://github.com/webpack/less-loader): Loads and compiles a less file
 * [`sass`](https://github.com/jtangelder/sass-loader): Loads and compiles a scss file
 * [`stylus`](https://github.com/shama/stylus-loader): Loads and compiles a stylus file
+* [`csso`](https://github.com/sandark7/csso-loader): Minifies input CSS with CSSO
 * [`rework`](https://github.com/okonet/rework-loader): Post-process CSS with [Rework](https://github.com/reworkcss/rework) and returns CSS code
 * [`postcss`](https://github.com/postcss/postcss-loader): Post-process CSS with Autoprefixer and [other PostCSS plugins](https://github.com/postcss/postcss#built-with-postcss)
 * [`autoprefixer`](https://github.com/passy/autoprefixer-loader): Add vendor prefixes to CSS rules using values from Can I Use
 * [`namespace-css`](https://github.com/jeffling/namespace-css-loader): Namespace your css with a given selector (for encapsulating all rules in one subset of your site)
 * [`fontgen`](https://www.npmjs.com/package/fontgen-loader): Create your own webfont with proper CSS on-the-fly and include it into WebPack.
 * [`classnames`](https://github.com/itsmepetrov/classnames-loader): Automatically bind [css-modules](https://github.com/css-modules/css-modules) to [classnames](https://github.com/JedWatson/classnames).
+* [`theo`](https://github.com/Autodesk/theo-loader) Loads Design Tokens files transformed by [theo](https://github.com/salesforce-ux/theo)
+* [`bulma`](https://github.com/stipsan/bulma-loader) Customize [Bulma](http://bulma.io/) in your [css-modules](https://github.com/css-modules/css-modules).
+* [`css-to-string`](https://github.com/smithad15/css-to-string-loader) Convert the output of the [`css-loader`](https://github.com/webpack/css-loader) back to a string.
 
 ## translation
 
 * [`po`](https://github.com/perchlayer/po-loader): Loads a PO gettext file and returns JSON
+* [`po2mo`](https://github.com/rubencosta/po2mo-loader): Compiles gettext PO files to MO files
 * [`format-message`](https://github.com/thetalecrafter/format-message-loader): Compiles translations to ICU Message Format strings in [`formatMessage`](https://github.com/thetalecrafter/format-message) calls
 * [`jsxlate`](https://github.com/drd/jsxlate-loader): Transform React source code for use with [`jsxlate`](https://github.com/drd/jsxlate)
 * [`angular-gettext`](https://github.com/princed/angular-gettext-loader) Compiles `.po` files as `Angular.js` module or `json` to be used with `angular-gettext`.
@@ -180,4 +197,8 @@
 * [`manifest`](https://github.com/RinconStrategies/manifest-loader): A loader to generate JSON asset manifests to pass to preloading systems.
 * [`gulp-rev`](https://github.com/adjavaherian/gulp-rev-loader): Use in tandem with gulp-rev to replace assets from rev-manifest.
 * [`html-test`](https://github.com/wombleton/html-test-loader) Test your html templates (for example) for analytics.
-* [`stylelint`](https://github.com/adrianhall/stylelint-loader) Preloader for linting SASS and SCSS with stylelint
+* [`stylelint`](https://github.com/adrianhall/stylelint-loader) Preloader for linting SASS and SCSS with style lint
+* [`scsslint`](https://github.com/domjtalbot/scsslint-loader): PreLoader for linting Scss using [scss-lint](https://github.com/brigade/scss-lint).
+* [`htmlhint`](https://github.com/mattlewis92/htmlhint-loader): PreLoader for linting HTML using [htmlhint-loader](https://github.com/mattlewis92/htmlhint-loader).
+* [`documentation`](https://github.com/domjtalbot/documentation-loader): Javascript documentation with [DocumentationJS](https://github.com/documentationjs/documentation) 
+* [`sassdoc`](https://github.com/domjtalbot/sassdoc-loader): Scss documentation with [SassDoc](https://github.com/SassDoc/sassdoc) 

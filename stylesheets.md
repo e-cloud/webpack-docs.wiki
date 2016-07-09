@@ -27,7 +27,7 @@ Here is a configuration example that enables `require()` css:
 
 > For compile-to-css languages see the according loaders for configuration examples. You can pipe them...
 
-Keep in mind that it's difficult to manage the execution order of modules, so design your stylesheets so that order doesn't matter. (But you can rely on the order in one css file.)
+Keep in mind that it's difficult to manage the execution order of modules, so design your stylesheets so that order doesn't matter. (But you can rely on the order within a given CSS file.)
 
 ## using css
 
@@ -128,10 +128,11 @@ module.exports = {
 
 You'll get these output files:
 
-* `posts.js` `posts.css`
-* `post.js` `post.css`
-* `about.js` `about.css`
+* `posts.js`
+* `post.js`
+* `about.js`
 * `1.js` `2.js` (don't contain embedded styles)
+* `style.css`
 
 ## styles in commons chunk
 

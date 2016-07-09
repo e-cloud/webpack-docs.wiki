@@ -5,3 +5,4 @@ A list of open ideas.
 * Allow adding command line parameters to the webpack CLI from the configuration file so it's easier to change the webpack configuration inside the configuration file.
 * Allow the option of excluding of some paths (eg 'node_modules') from triggering warnings / errors.  Example use case: ProtobufJS triggers a bunch of warnings - it's not relevant to me.
 * Allow watching of files in webpack-dev-server specifically (using glob). If using something like PostCSS or Sass, changes in `@import`-ed CSS files aren't watched.
+* Allow `test` on loaders to be a function for dynamic inclusion of assets.

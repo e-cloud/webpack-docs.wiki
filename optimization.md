@@ -8,7 +8,7 @@ That's a simple but effective way to optimize your web app.
 
 As you already know (if you've read the remaining docs) webpack gives your modules and chunks ids to identify them. Webpack can vary the distribution of the ids to get the smallest id length for often used ids with a simple option:
 
-`--optimize-occurence-order` resp. `new webpack.optimize.OccurenceOrderPlugin()`
+`--optimize-occurrence-order` resp. `new webpack.optimize.OccurrenceOrderPlugin()`
 
 The entry chunks have higher priority for file size.
 
@@ -41,7 +41,7 @@ A Single-Page-App is the type of web app webpack is designed and optimized for.
 
 You may have split the app into multiple chunks, which are loaded at your router. The entry chunk only contains the router and some libraries, but no content. This works great while your user is navigating through your app, but for initial page load you need 2 round trips: One for the router and one for the current content page.
 
-If you use the HTML5 History API to reflect the current content page in the URL, your server can know which content page will be requested by the client code. To save round trips the server can include the content chunk in the response: This is possible by just adding it as script tag. The browser will load both chunks parallel.
+If you use the HTML5 History API to reflect the current content page in the URL, your server can know which content page will be requested by the client code. To save round trips to the server you can include the content chunk in the response: This is possible by just adding it as script tag. The browser will load both chunks parallel.
 
 ``` html
 <script src="entry-chunk.js" type="text/javascript" charset="utf-8"></script>

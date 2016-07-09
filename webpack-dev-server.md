@@ -1,4 +1,4 @@
-The _webpack-dev-server_ is a little node.js [Express](http://expressjs.com/) server, which uses the _[[webpack-dev-middleware]]_ to serve a _webpack bundle_. It also has a little runtime which is connected to the server via [Socket.IO](http://socket.io/). The server emits information about the compilation state to the client, which reacts to those events. You can choose between different modes, depending on your needs. So let's say you have the following config file:
+The _webpack-dev-server_ is a little node.js [Express](http://expressjs.com/) server, which uses the _[[webpack-dev-middleware]]_ to serve a _webpack bundle_. It also has a little runtime which is connected to the server via [Socket.IO](http://socket.io/). The server emits information about the compilation state to the client, which reacts to those events. You can choose between different modes, depending on your needs. So let's say you have the following config file (`webpack.config.js`):
 
 ```javascript
 var path = require("path");
@@ -13,8 +13,9 @@ module.exports = {
   }
 };
 ```
-
 You have an `app` folder with your initial entry point that _webpack_ will bundle into a `bundle.js` file in the `build` folder.
+
+**NOTE:** The webpack dev server is a separate NPM package, which can be installed with the command `npm install webpack-dev-server`.
 
 ## Content Base
 The _webpack-dev-server_ will serve the files in the current directory, unless you configure a specific content base. 
@@ -37,7 +38,7 @@ To load your bundled files, you will need to create an `index.html` file in the 
   <title>Document</title>
 </head>
 <body>
-  <script src="bundle.js"></script>
+  <script src="assets/bundle.js"></script>
 </body>
 </html>
 ```
@@ -78,7 +79,7 @@ To do this just add `webpack-dev-server/client?http://<path>:<port>/` to (all) e
 var config = require("./webpack.config.js");
 config.entry.app.unshift("webpack-dev-server/client?http://localhost:8080/");
 var compiler = webpack(config);
-var server = new webpackDevServer(compiler, {...});
+var server = new WebpackDevServer(compiler, {...});
 server.listen(8080);
 ```
 
@@ -138,6 +139,12 @@ var server = new webpackDevServer(compiler, {
 });
 server.listen(8080);
 ```
+### Working with editors/IDEs supporting "safe write"
+
+Note that many editors support "safe write" feature and have it enabled by default, which makes dev server unable to watch files correctly. "Safe write" means changes are not written directly to original file but to temporary one instead, which is renamed and replaces original file when save operation is completed successfully. This behaviour causes file watcher to lose the track because the original file is removed. In order to prevent this issue, you have to disable "safe write" feature in your editor.
+
+* **VIM** - set ":set backupcopy=yes" ([see documentation](http://vimdoc.sourceforge.net/htmldoc/options.html#'backupcopy'))
+* **IntelliJ** - Settings -> System Settings -> Synchronization -> disable "safe write" (may differ in various IntelliJ IDEs, but you can still use the search feature)
 
 ## Proxy
 
@@ -147,8 +154,8 @@ The Webpack dev server makes use of [node-http-proxy](https://github.com/nodejit
 proxy: {
   '/some/path*': {
     target: 'https://other-server.example.com',
-    secure: false,
-  },
+    secure: false
+  }
 }
 ```
 
@@ -193,6 +200,31 @@ proxy: {
 }
 ```
 
+### Proxying local virtual hosts
+
+It seems that `node-http-proxy` pre-resolve the local hostnames into `localhost`, you will need the following config to fix the proxy request
+
+```javascript
+var server = new webpackDevServer(compiler, {
+  quiet: false,
+  stats: { colors: true },
+  proxy: {
+    "/api": {
+      "target": {
+        "host": "action-js.dev",
+        "protocol": 'http:',
+        "port": 80
+      },
+      ignorePath: true,
+      changeOrigin: true,
+      secure: false
+    }
+  }
+});
+server.listen(8080);
+```
+
+
 ## webpack-dev-server CLI
 
 ``` sh
@@ -207,8 +239,9 @@ There are some additional options:
 * `--quiet`: don't output anything to the console.
 * `--no-info`: suppress boring information.
 * `--colors`: add some colors to the output.
-* `--no-colors`: don't used colors in the output.
-* `--host <hostname/ip>`: hostname or IP.
+* `--no-colors`: don't use colors in the output.
+* `--compress`: use gzip compression.
+* `--host <hostname/ip>`: hostname or IP. `0.0.0.0` binds to all hosts.
 * `--port <number>`: port.
 * `--inline`: embed the _webpack-dev-server_ runtime into the _bundle_.
 * `--hot`: adds the `HotModuleReplacementPlugin` and switch the server to _hot mode_. Note: make sure you don't add `HotModuleReplacementPlugin` twice.
@@ -216,7 +249,7 @@ There are some additional options:
 * `--lazy`: no watching, compiles on request (cannot be combined with `--hot`).
 * `--https`: serves _webpack-dev-server_ over HTTPS Protocol. Includes a self-signed certificate that is used when serving the requests.
 * `--cert`, `--cacert`, `--key`: Paths the certificate files.
-* `--open`: opens the url in default browser.
+* `--open`: opens the url in default browser (for webpack-dev-server versions > 2.0).
 * `--history-api-fallback`: enables support for history API fallback.
 
 ### Additional configuration options
@@ -259,12 +292,19 @@ var server = new WebpackDevServer(compiler, {
   // This is handy if you are using a html5 router.
   historyApiFallback: false,
 
+  // Set this if you want to enable gzip compression for assets
+  compress: true,
+
   // Set this if you want webpack-dev-server to delegate a single path to an arbitrary server.
   // Use "*" to proxy all paths to the specified server.
   // This is useful if you want to get rid of 'http://localhost:8080/' in script[src],
   // and has many other use cases (see https://github.com/webpack/webpack-dev-server/pull/127 ).
   proxy: {
     "*": "http://localhost:9090"
+  },
+
+  // pass [static options](http://expressjs.com/en/4x/api.html#express.static) to inner express server
+  staticOptions: {
   },
 
   // webpack-dev-middleware options
@@ -278,7 +318,7 @@ var server = new WebpackDevServer(compiler, {
   },
   publicPath: "/assets/",
   headers: { "X-Custom-Header": "yes" },
-  stats: { colors: true },
+  stats: { colors: true }
 });
 server.listen(8080, "localhost", function() {});
 // server.close();

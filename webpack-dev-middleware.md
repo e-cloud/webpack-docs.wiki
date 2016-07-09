@@ -1,11 +1,11 @@
-> Note: The webpack-dev-middleware is for advanced users. See [[webpack-dev-server]] for a ready-to-use solution.
+> Note: The webpack-dev-middleware is for advanced users. See [[webpack-dev-server]] for a ready-to-use solution.<br>
+> Note: For multiple webpack [[configuration]] see [middware](https://github.com/hinell/webpack-middware) or [dev-middleware](https://github.com/kriasoft/webpack-middleware) <br>
+> If you are looking for this middleware for [koa2](https://github.com/koajs/koa/tree/v2.x) ecosystem loaded by HMR support see at [koa-webpack-middleware](https://github.com/leecade/koa-webpack-middleware).<br>
 
 The [webpack-dev-middleware](https://github.com/webpack/webpack-dev-middleware) is a small middleware for a connect-based middleware stack. It uses webpack to compile assets in-memory and serve them.  When a compilation is running every request to the served webpack assets is blocked until we have a stable bundle.
 
 
-
 You can use it in two modes:
-
 * watch mode (default): The compiler recompiles on file change.
 * lazy mode: The compiler compiles on every request to the entry point.
 

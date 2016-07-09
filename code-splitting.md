@@ -53,7 +53,7 @@ Note: It's allowed to omit the callback.
 
 ### ES6 Modules
 
-**tldr: Webpack doesn't support es6 modules, use `require.ensure` or `require` directly depending on which module format your transpiler creates.**
+**tl;dr: Webpack doesn't support ES6 modules; use `require.ensure` or `require` directly depending on which module format your transpiler creates.**
 
 Webpack `1.x.x` (coming in `2.0.0`!) does not natively support or understand ES6 modules. However, you can get around that by using a transpiler, like Babel, to turning the ES6 `import` syntax into CommonJs or AMD modules. This approach is effective but has one important caveat for dynamic loading.
 

@@ -16,7 +16,7 @@ webpack is now installed globally and the `webpack` command is available.
 
 ## Use webpack in a project
 
-It's the best to have webpack also as dependency in your project. Through this you can choose a local webpack version and will not be forced to use the single global one.
+It's best to have webpack as a dependency in your project. Through this you can choose a local webpack version and will not be forced to use the single global one.
 
 Add a `package.json` configuration file for `npm` with:
 

@@ -12,7 +12,7 @@ With [`noParse`](http://webpack.github.io/docs/configuration.html#module-noparse
 
 # Hints from build stats
 
-There is an [analyse tool](http://webpack.github.io/analyse/) which visualise your build and also provides some hint how build size and build performance can be optimized.
+There is an [analyse tool](http://webpack.github.io/analyse/) which can perform a detailed analysis and provide useful information on how to optimize your build size and performance.
 
 You can generate the required JSON file by running `webpack --profile --json > stats.json`
 

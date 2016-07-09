@@ -1,10 +1,14 @@
-# 2.0.x beta
+# 2.1.x beta
 
 [What's new in webpack 2.0](https://gist.github.com/sokra/27b24881210b56bbaff7)
 
-# 1.12
+# 1.13
 
-(2015-11-20)
+(2016-04-17)
+
+* ES6 parser support backported from webpack 2
+
+# 1.12
 
 * CLI: config file can return a Promise
 * BUG: made path to `module` module context-independent
@@ -15,6 +19,9 @@
 * API: emit empty argument list for AMD in UMD
 * updated to esprima 2
 * CI: Test on node.js and io.js, Test for beautify source code
+* BUG: many small fixes
+* CLI: webpack config can return a Promise
+* API: ContextReplacementPlugin with manual context map
 
 # 1.11
 

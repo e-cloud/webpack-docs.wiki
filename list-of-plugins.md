@@ -79,12 +79,18 @@ new webpack.ResolverPlugin([
 
 ### `EnvironmentPlugin`
 
-This plugin will allow you to access to referenced environment variables through process.env
+This plugin will allow you to reference environment variables through process.env
 
 ``` javascript
 new webpack.EnvironmentPlugin([
   "NODE_ENV"
 ])
+```
+
+In your code: 
+
+``` javascript
+var env = process.env.NODE_ENV;
 ```
 
 ## output
@@ -150,7 +156,7 @@ Merge small chunks that are lower than this min size (in chars). Size is approxi
 new webpack.optimize.OccurrenceOrderPlugin(preferEntry)
 ```
 
-Assign the module and chunk ids by occurrence count. Ids that are used often get lower (shorter) ids. This make ids predictable, reduces to total file size and is recommended.
+Assign the module and chunk ids by occurrence count. Ids that are used often get lower (shorter) ids. This make ids predictable, reduces total file size and is recommended.
 
 `preferEntry` (boolean) give entry chunks higher priority. This make entry chunks smaller but increases the overall size. (recommended)
 
@@ -204,11 +210,11 @@ new webpack.optimize.CommonsChunkPlugin(options)
 ```
 
 * `options.name` or `options.names` (`string|string[]`): The chunk name of the commons chunk. An existing chunk can be selected by passing a name of an existing chunk. If an array of strings is passed this is equal to invoking the plugin multiple times for each chunk name. If omitted and `options.async` or `options.children` is set all chunks are used, otherwise `options.filename` is used as chunk name.
-* `options.filename` (`string`): The filename template for the commons chunk. Can contain the same placeholder as `output.filename`. If omitted the original filename is not modified (usually `output.filename` or `output.chunkFilename`.
+* `options.filename` (`string`): The filename template for the commons chunk. Can contain the same placeholder as `output.filename`. If omitted the original filename is not modified (usually `output.filename` or `output.chunkFilename`).
 * `options.minChunks` (`number|Infinity|function(module, count) -> boolean`): The minimum number of chunks which need to contain a module before it's moved into the commons chunk. The number must be greater than or equal 2 and lower than or equal to the number of chunks. Passing `Infinity` just creates the commons chunk, but moves no modules into it. By providing a `function` you can add custom logic. (Defaults to the number of chunks)
-* `options.chunks` (string[]`): Select the source chunks by chunk names. The chunk must be a child of the commons chunk. If omitted all entry chunks are selected.
+* `options.chunks` (`string[]`): Select the source chunks by chunk names. The chunk must be a child of the commons chunk. If omitted all entry chunks are selected.
 * `options.children` (`boolean`): If `true` all children of the commons chunk are selected
-* `options.async` (`boolean`): If `true` a new async commons chunk is created as child of `options.name` and sibling of `options.chunks`. It is loaded in parallel with `options.chunks`.
+* `options.async` (`boolean|string`): If `true` a new async commons chunk is created as child of `options.name` and sibling of `options.chunks`. It is loaded in parallel with `options.chunks`. It is possible to change the name of the output file by providing the desired string instead of `true`.
 * `options.minSize` (`number`): Minimum size of all common module before a commons chunk is created.
 
 Examples:
@@ -368,7 +374,7 @@ new DllReferencePlugin({
 
 * `context`: (**absolute path**) context of requests in the manifest (or content property)
 * `scope` (optional): prefix which is used for accessing the content of the dll
-* `minifest` (object): an object containing `content` and `name`
+* `manifest` (object): an object containing `content` and `name`
 * `name` (optional): the name where the dll is exposed (defaults to `manifest.name`) (see also `externals`)
 * `sourceType` (optional): the type how the dll is exposed (defaults to `"var"`) (see also `externals`)
 * `content` (optional): the mappings from request to module id (defaults to `manifest.content`)
@@ -396,6 +402,9 @@ Generates a HTML5 Application Cache manifest
 
 Plugin which brings offline support into your project. It generates `ServiceWorker` based on output files and chosen update strategy. `AppCache` is used as a fallback when `ServiceWorker` is not available.
 
+### [`ImageminPlugin`](https://github.com/Klathmon/imagemin-webpack-plugin)[![npm](https://img.shields.io/npm/dm/imagemin-webpack-plugin.svg?style=flat-square)]()
+
+Compresses and optimizes your images using [`Imagemin`](https://github.com/imagemin/imagemin). Unlike [`image-webpack-loader`](https://github.com/tcoopman/image-webpack-loader) this will also optimize images from plugins like [`favicons-webpack-plugin`](https://github.com/jantimon/favicons-webpack-plugin).
 
 ## module styles
 
@@ -564,7 +573,7 @@ Adds SourceMaps for assets.
 
 `module` (defaults to `true`) When `false` loaders do not generate SourceMaps and the transformed code is used as source instead.
 
-`columns` (defaults to `true`) When `false` column mappings in SorceMaps are ignored and a faster SourceMap implementation is used.
+`columns` (defaults to `true`) When `false` column mappings in SourceMaps are ignored and a faster SourceMap implementation is used.
 
 `lineToLine` (an object `{test, include, exclude}` which is matched against modules) matched modules uses simple (faster) line to line source mappings.
 
@@ -675,3 +684,72 @@ plugins: [
 ```
 
 Get notification on bundler build errors. On that occasion, a bell character will be written to STDERR output.
+
+### [`WebpackShellPlugin `](https://github.com/1337programming/webpack-shell-plugin) [![npm](https://img.shields.io/npm/dm/webpack-shell-plugin.svg?style=flat-square)]()
+
+``` javascript
+const WebpackShellPlugin = require('webpack-shell-plugin');
+
+var plugins = [];
+{
+  plugins: [
+    new WebpackShellPlugin({
+      onBuildStart: ['echo "Starting"'],
+      onBuildEnd: ['python pi.py', 'node openBrowser.js', 'haxe game.hx && ssh -i /myPems/key.pem BObama@healthcare.gov']
+    })
+  ]
+}
+```
+Fires shell commands before and after webpack builds. Great for reporting tools, testing, or opening your browser for development. Learn [more](https://github.com/1337programming/webpack-shell-plugin).
+
+### [`WebpackAngularResourcePlugin `](https://github.com/liyutech/webpack-angular-resource-plugin)
+``` javascript
+In the entry point where the main AngularJS module is defined:
+
+var angularResourceUtil = require('webpack-angular-resource-plugin');
+
+Require all css files under the current directory and its subdirectories:
+
+var styleContext = require.context(".", true, /.css$/);
+
+angularResourceUtil.requireAll(styleContext);
+
+Define the main Angular module. Also require all files whose name end with .controller.js which contain submodules. Notice that the module names are returned as an array and passed to the factory method as dependencies of the main module:
+
+var controllerContext = require.context('.', true, /\.controller\.js$/)
+
+module.exports = {
+	default:angular.module('app', angularResourceUtil.requireAll(controllerContext))
+}
+```
+Require all AngularJS modules for a Webpack project and return an array of the module names that can be used as dependencies of the main module. Can also batch require other resources such as style sheets and images. Learn [more](https://github.com/liyutech/webpack-angular-resource-plugin).
+
+### [`WebpackBrowserPlugin `](https://github.com/1337programming/webpack-browser-plugin) [![npm](https://img.shields.io/npm/dm/webpack-browser-plugin.svg?style=flat-square)]()
+
+``` javascript
+const WebpackBrowserPlugin = require('webpack-browser-plugin');
+
+var plugins = [];
+{
+  plugins: [
+    new WebpackBrowserPlugin();
+  ]
+}
+```
+Automatically opens a browser to your application after webpack or webpack-dev-server completes. If webpack is used, browser-sync is used to launch your build. Learn [more](https://github.com/1337programming/webpack-shell-plugin).
+
+
+
+### [`FaviconsWebpackPlugin`](https://github.com/jantimon/favicons-webpack-plugin) [![npm](https://img.shields.io/npm/dm/favicons-webpack-plugin.svg?style=flat-square)]()
+
+``` javascript
+const FaviconsWebpackPlugin = require('favicons-webpack-plugin');
+
+var plugins = [];
+{
+  plugins: [
+    new FaviconsWebpackPlugin('my-logo.png')
+  ]
+}
+```
+Automatically generates over 30 favicons (configurable) for Android, iOS, and the different desktop browsers from one source png. Integrates well with the html-webpack-plugin.

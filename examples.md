@@ -2,7 +2,7 @@
 
 ## Basic usage
 
-* [CommonJs](https://github.com/webpack/webpack/tree/master/examples/commonjs)
+* [CommonJS](https://github.com/webpack/webpack/tree/master/examples/commonjs)
 
 ## Code Splitting
 
