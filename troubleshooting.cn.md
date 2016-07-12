@@ -40,6 +40,16 @@ module.exports = {
 ## webpack doesn't recompile on change while watching
 ## webpack不会一边监视一边在源码更改时重新编译
 
+### File changes are being seen, just no files are being updated
+### 观测到文件变更，只是没有文件被更新
+
+Verify that webpack is not being notified of changes by running with the --progress flag. If progress shows on save but no files are output, it is likely a configuration issue, not a file watching issue.
+实时证明 webpack 使用 --progress 标记使用时，不会被通知文件变更。如果保存时进度出现，但没有输出文件，可能是配置问题，而不是文件监听问题。
+
+```
+webpack --watch --progress
+```
+
 ### Not enough watchers
 ### 监视器不够
 

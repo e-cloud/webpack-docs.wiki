@@ -1,6 +1,6 @@
-The _webpack-dev-server_ is a little node.js [Express](http://expressjs.com/) server, which uses the _[[webpack-dev-middleware]]_ to serve a _webpack bundle_. It also has a little runtime which is connected to the server via [Socket.IO](http://socket.io/). The server emits information about the compilation state to the client, which reacts to those events. You can choose between different modes, depending on your needs. So let's say you have the following config file:
+The _webpack-dev-server_ is a little node.js [Express](http://expressjs.com/) server, which uses the _[[webpack-dev-middleware]]_ to serve a _webpack bundle_. It also has a little runtime which is connected to the server via [Socket.IO](http://socket.io/). The server emits information about the compilation state to the client, which reacts to those events. You can choose between different modes, depending on your needs. So let's say you have the following config file (`webpack.config.js`):
 
-_webpack-dev-server_ 是个小型node.js [Express](http://expressjs.com/) 服务器，使用了_[[webpack-dev-middleware]]_来提供_webpack bundle_。它也有通过[Socket.IO](http://socket.io/)连接到服务器的运行时服务。服务器给客户端发送有关编译状态的信息，从而客户端作出相应响应。你可以根据需要选择不同模式。譬如你有个这样的配置文件：
+_webpack-dev-server_ 是个小型node.js [Express](http://expressjs.com/) 服务器，使用了_[[webpack-dev-middleware]]_来提供_webpack bundle_。它也有通过[Socket.IO](http://socket.io/)连接到服务器的运行时服务。服务器给客户端发送有关编译状态的信息，从而客户端作出相应响应。你可以根据需要选择不同模式。譬如你有个这样的配置文件(`webpack.config.js`)：
 
 ```javascript
 var path = require("path");
@@ -19,6 +19,9 @@ module.exports = {
 You have an `app` folder with your initial entry point that _webpack_ will bundle into a `bundle.js` file in the `build` folder.
 
 你有个`app`文件夹存放初始入口点（文件），__webpack__会将其打包成`bundle.js`输出到`build`目录。
+
+**NOTE:** The webpack dev server is a separate NPM package, which can be installed with the command `npm install webpack-dev-server`.
+**注意**：webpack dev sever 是一个独立的 npm 包，可以通过命令`npm install webpack-dev-server`安装
 
 ## Content Base
 ## 服务器资源根目录
@@ -51,7 +54,7 @@ To load your bundled files, you will need to create an `index.html` file in the 
   <title>Document</title>
 </head>
 <body>
-  <script src="bundle.js"></script>
+  <script src="assets/bundle.js"></script>
 </body>
 </html>
 ```
@@ -125,6 +128,19 @@ var compiler = webpack(config);
 var server = new webpackDevServer(compiler, {...});
 server.listen(8080);
 ```
+
+### Working with editors/IDEs supporting "safe write"
+### 使用支持 "safe write"的 editors/IDEs
+
+Note that many editors support "safe write" feature and have it enabled by default, which makes dev server unable to watch files correctly. "Safe write" means changes are not written directly to original file but to temporary one instead, which is renamed and replaces original file when save operation is completed successfully. This behaviour causes file watcher to lose the track because the original file is removed. In order to prevent this issue, you have to disable "safe write" feature in your editor.
+
+要注意，很多编辑器支持“safe write”特性并默认开启，会导致 dev server 无法正确监听文件。“safe write”意味文件变更并没有直接写入源文件，而是一个临时文件，当成功保存后重命名并替换源文件。这种行为导致文件监听器失去对文件的跟踪，因为源文件被删除了。为了阻止这种问题，你需要关闭编辑器"safe write"的特性
+
+* **VIM** - set ":set backupcopy=yes" ([see documentation](http://vimdoc.sourceforge.net/htmldoc/options.html#'backupcopy'))
+* **IntelliJ** - Settings -> System Settings -> Synchronization -> disable "safe write" (may differ in various IntelliJ IDEs, but you can still use the search feature)
+
+* **VIM** - 设置 ":set backupcopy=yes" ([see documentation](http://vimdoc.sourceforge.net/htmldoc/options.html#'backupcopy'))
+* **IntelliJ** - Settings -> System Settings -> Synchronization -> disable "safe write" (可能在不同版本的 IntelliJ IDE 中有所不同，但你仍旧可以使用搜索功能)
 
 
 #### Inline mode in HTML
@@ -224,8 +240,8 @@ webpack dev server 可选择利用[node-http-proxy](https://github.com/nodejitsu
 proxy: {
   '/some/path*': {
     target: 'https://other-server.example.com',
-    secure: false,
-  },
+    secure: false
+  }
 }
 ```
 
@@ -285,6 +301,34 @@ proxy: {
 }
 ```
 
+### Proxying local virtual hosts
+### 代理本地虚拟主机
+
+It seems that `node-http-proxy` pre-resolve the local hostnames into `localhost`, you will need the following config to fix the proxy request
+貌似`node-http-proxy`将本地主机名预解析成`localhost`，你需要下面的配置来修复代理请求。
+
+```javascript
+var server = new webpackDevServer(compiler, {
+  quiet: false,
+  stats: { colors: true },
+  proxy: {
+    "/api": {
+      "target": {
+        "host": "action-js.dev",
+        "protocol": 'http:',
+        "port": 80
+      },
+      ignorePath: true,
+      changeOrigin: true,
+      secure: false
+    }
+  }
+});
+server.listen(8080);
+```
+
+
+
 ## webpack-dev-server CLI
 ## webpack-dev-server 命令行接口
 
@@ -304,8 +348,9 @@ There are some additional options:
 * `--quiet`: don't output anything to the console.
 * `--no-info`: suppress boring information.
 * `--colors`: add some colors to the output.
-* `--no-colors`: don't used colors in the output.
-* `--host <hostname/ip>`: hostname or IP.
+* `--no-colors`: don't use colors in the output.
+* `--compress`: use gzip compression.
+* `--host <hostname/ip>`: hostname or IP. `0.0.0.0` binds to all hosts.
 * `--port <number>`: port.
 * `--inline`: embed the _webpack-dev-server_ runtime into the _bundle_.
 * `--hot`: adds the `HotModuleReplacementPlugin` and switch the server to _hot mode_. Note: make sure you don't add `HotModuleReplacementPlugin` twice.
@@ -313,7 +358,7 @@ There are some additional options:
 * `--lazy`: no watching, compiles on request (cannot be combined with `--hot`).
 * `--https`: serves _webpack-dev-server_ over HTTPS Protocol. Includes a self-signed certificate that is used when serving the requests.
 * `--cert`, `--cacert`, `--key`: Paths the certificate files.
-* `--open`: opens the url in default browser.
+* `--open`: opens the url in default browser (for webpack-dev-server versions > 2.0).
 * `--history-api-fallback`: enables support for history API fallback.
 
 * `--content-base <file/directory/url/port>`: 资源根路径
@@ -321,6 +366,7 @@ There are some additional options:
 * `--no-info`: 屏蔽多余的信息
 * `--colors`: 输出带颜色的信息
 * `--no-colors`: 输出信息不带颜色
+* `--compress`: 使用 gzip 压缩.
 * `--host <hostname/ip>`: 主机名或IP
 * `--port <number>`: 端口
 * `--inline`: 将 _webpack-dev-server_ 运行时 嵌入 _bundle_.
@@ -329,7 +375,7 @@ There are some additional options:
 * `--lazy`: 无监视，按需编译(不能和`--hot`结合使用).
 * `--https`: _webpack-dev-server_ 使用 HTTPS 协议。包含一个自签名的证书，用于处理请求。
 * `--cert`, `--cacert`, `--key`: 证书文件的路径.
-* `--open`: 在默认浏览器打开URL.
+* `--open`: 在默认浏览器打开URL（对于 webpack-dev-server > 2.0）.
 * `--history-api-fallback`: 开启对历史API兼容支持
 
 ### Additional configuration options
@@ -375,12 +421,19 @@ var server = new WebpackDevServer(compiler, {
   // This is handy if you are using a html5 router.
   historyApiFallback: false,
 
+  // Set this if you want to enable gzip compression for assets
+  compress: true,
+
   // Set this if you want webpack-dev-server to delegate a single path to an arbitrary server.
   // Use "*" to proxy all paths to the specified server.
   // This is useful if you want to get rid of 'http://localhost:8080/' in script[src],
   // and has many other use cases (see https://github.com/webpack/webpack-dev-server/pull/127 ).
   proxy: {
     "*": "http://localhost:9090"
+  },
+
+  // pass [static options](http://expressjs.com/en/4x/api.html#express.static) to inner express server
+  staticOptions: {
   },
 
   // webpack-dev-middleware options
@@ -394,7 +447,7 @@ var server = new WebpackDevServer(compiler, {
   },
   publicPath: "/assets/",
   headers: { "X-Custom-Header": "yes" },
-  stats: { colors: true },
+  stats: { colors: true }
 });
 server.listen(8080, "localhost", function() {});
 // server.close();
@@ -410,7 +463,7 @@ Notice that _webpack configuration_ is not passed to `WebpackDevServer` API, thu
 ### The `historyApiFallback` option
 ###　`historyApiFallback` 选项
 
-If you are using the HTML5 history API you probably need to serve your `index.html` in place of 404 responses, which can be done by setting `historyApiFallback: true`. However, if you have modified `output.publicPath` in your Webpack configuration, you need to specify the URL to redirect to. 
+If you are using the HTML5 history API you probably need to serve your `index.html` in place of 404 responses, which can be done by setting `historyApiFallback: true`. However, if you have modified `output.publicPath` in your Webpack configuration, you need to specify the URL to redirect to.
 
 如果你在使用HTML5历史API，你可能需要用`index.html`代替404响应，设置`historyApiFallback: true`可以实现。不过，如果你修改过webpack配置中`output.publicPath`，你需要指定重定向的URL。使用`historyApiFallback.index`选项可以做到：
 

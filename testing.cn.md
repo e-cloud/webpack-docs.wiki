@@ -2,10 +2,10 @@ There are two ways to test web applications:
 
 有两种方法来测试Web应用程序：
 
-* In-browsers: You get a more realistic test, but you need some more complex infrastructure and the test usually take longer. You can test DOM access.
+* In-browsers: You get a more realistic test, but you need some more complex infrastructure and the tests usually take longer. You can test DOM access.
 * with node.js: You cannot test DOM access, but testing is usually faster.
 
-* 浏览器端：你可得到更真实的测试，但你需要一些更复杂的基础设施，而且通常需要更长的测试时间。您可以测试DOM访问。
+* 浏览器端：你可得到更真实的测试，但你需要一些更复杂的基础设施，而且通常花费更长的测试时间。您可以测试DOM访问。
 * node.js端：你不能测试DOM访问，但是测试通常更快
 
 ## In-browser testing

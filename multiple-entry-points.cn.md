@@ -13,10 +13,10 @@ Every entry chunk contains the webpack runtime, so you can only load one entry c
 ## Configuration
 ## 配置
 
-To use multiple entry points you can pass an object to the `entry` option. Each value is threaded as entry point and the key represents the name of the entry point.
+To use multiple entry points you can pass an object to the `entry` option. Each value is threaded as an entry point and the key represents the name of the entry point.
 为了使用多个入口点，你可以向`entry`选项传入一个对象。每个值都会被当做入口点，键代表该入口点的名称。
 
-When using multiple entry point you must override the default `output.filename` option. Otherwise each entry point would write to the same output file. Use `[name]` to get the name of the entry point.
+When using multiple entry points you must override the default `output.filename` option. Otherwise each entry point would write to the same output file. Use `[name]` to get the name of the entry point.
 当使用多个入口点，你必须覆盖默认的`output.filename`选项。否则每个入口点会被写入同一个输出文件。使用`[name]`来匹配入口点的名称。
 
 ### Minimal example configuration

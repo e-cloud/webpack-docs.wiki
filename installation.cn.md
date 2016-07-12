@@ -25,9 +25,9 @@ webpack is now installed globally and the `webpack` command is available.
 ## Use webpack in a project
 ## 在项目中使用 webpack
 
-It's the best to have webpack also as dependency in your project. Through this you can choose a local webpack version and will not be forced to use the single global one.
+It's best to have webpack as a dependency in your project. Through this you can choose a local webpack version and will not be forced to use the single global one.
 
-最佳实践是把 webpack 也作为项目的依赖。这样，每个项目都可以使用自己所需要的版本，而不必依赖于全局的 webpack。
+最佳实践是把 webpack 作为项目的依赖。这样，每个项目都可以使用自己所需要的版本，而不必依赖于全局的 webpack。
 
 Add a `package.json` configuration file for `npm` with:
 

@@ -3,11 +3,11 @@
 
 Loaders allow you to preprocess files as you `require()` or "load" them. Loaders are kind of like "tasks" are in other build tools, and provide a powerful way to handle frontend build steps. Loaders can transform files from a different language like, CoffeeScript to JavaScript, or inline images as data URLs. Loaders even allow you to do things like `require()` css files right in your JavaScript!
 
-当你`require()`或者“加载”文件时，loader 可以对其进行预处理。loader 有点像其他构建工具的 "task" 概念，并提供了一种强大的方式来处理前端分步构建。loader 能转换其他语言的文件，如 CoffeeScript 到 JavaScript，或者 将图片以 DataUrl 的形式内联。loader 甚至可以允许你在 JavaScript `require()` css 文件。 
+当你`require()`或者“加载”文件时，loader 可以对其进行预处理。loader 有点像其他构建工具的 "task" 概念，并提供了一种强大的方式来处理前端分步构建。loader 能转换其他语言的文件，如 CoffeeScript 到 JavaScript，或者 将图片以 DataUrl 的形式内联。loader 甚至可以允许你在 JavaScript `require()` css 文件。
 
 To tell Webpack to transform a module with a loader, you can specify the loader in the module __request__, such as in a `require` call.
 为了让 webpack 使用一个 loader 转换某个 module，你可以在__请求__模块时指定 loader，例如在调用`require`时。
- 
+
 
 ``` javascript
 var moduleWithOneLoader = require("my-loader!./my-awesome-module");
@@ -43,9 +43,9 @@ The format of the query string is up to the loader, so check the loaders documen
 查询字符串的格式取决于 loader 自身。所以请查看对应 loader 的文档，找出该 loader 接收的参数的相关信息。不过，大部分 loader 支持传统的查询字符串格式。
 
 ## loaders by config
-## 通过配置使用 loader 
+## 通过配置使用 loader
 
-Specifing loaders in each module request can be brittle and repetitive. Webpack provides a way to specify which loaders apply to different file types in your Webpack [[configuration]] file. Specifying loaders in the configuration is the recommended approach in most cases as it doesn't add any build specific syntax to the code, making it more reusable.
+Specifying loaders in each module request can be brittle and repetitive. Webpack provides a way to specify which loaders apply to different file types in your Webpack [[configuration]] file. Specifying loaders in the configuration is the recommended approach in most cases as it doesn't add any build specific syntax to the code, making it more reusable.
 在每个模块引用的时候指定 loader 是低效易变且费力的。 webpack 提供了一种方式，在 webpack [[configuration]] 文件中指定哪个 loader 应用到哪种类型的文件。在配置中指定 loader，在大部分情况下是推荐做法，因为这样不会在代码里添加任何构建相关的语法，更具可复用性。
 
 ```javascript
@@ -75,7 +75,7 @@ After the file is read from the filesystem, loaders are executed against it in t
 3. loaders specified in the request (e.g. `require('raw!./file.js')`)
 4. `postLoaders` specified in the [[configuration]]
 
-1. 在[[configuration]]中指定的`preloaders` 
+1. 在[[configuration]]中指定的`preloaders`
 2. 在[[configuration]]中指定的`loaders`
 3. 在请求中指定的 loader (e.g. `require('raw!./file.js')`)
 4. 在[[configuration]]中指定的`postLoaders`
@@ -130,7 +130,8 @@ Writing a loader is pretty simple. A loader is just a file that exports a functi
 
 写一个 loader 相当简单。一个 loader 只是一个输出一个函数的文件。编译器调用这个函数并将上一个 loader 的结果或者资源文件作为参数传入。函数的`this`上下文被编译器注以一些有用的函数，允许 loader 改变成异步运行的模式或者获取查询参数。第一个 loader 被传入一个参数：资源文件的内容。编译器期望上一个 loader 返回一个结果。该结果应该是一个字符串或者一个 Buffer 对象（会被转换成字符串），代表着该模块的 JavaScript 源码，（可选）也可以传递模块的 SourceMap 结果（作为 JSON 对象）
 
-A single result can be returned in sync mode. For multiple result the `this.callback` must be called. In async mode `this.async()` must be called. It returns `this.callback` if async mode is allowed. Then the loader must return `undefined` and call the callback.
+A single result can be returned in sync mode. For multiple results the `this.callback` must be called. In async mode `this.async()` must be called. It returns `this.callback` if async mode is allowed. Then the loader must return `undefined` and call the callback.
+
 一个单一的结果可以同步返回。对于多个结果，必须调用`this.callback`。异步模式下，`this.async()`必须被调用。如果允许异步模式的话，它会返回`this.callback`。然后 loader 必须返回`undefined`并调用该回调函数。
 
 Errors can be thrown in sync mode or the `this.callback` can be called with the error.
@@ -387,8 +388,8 @@ addDependency(file: string)
 dependency(file: string) // shortcut
 ```
 
-Add a file as dependency of the loader result.
-为 loader 的结果添加一个文件作为依赖。
+Add a file as dependency of the loader result in order to make them watchable.
+为 loader 的结果添加一个文件作为依赖，以便让其可监控。
 
 ### `addContextDependency`
 
@@ -408,12 +409,13 @@ clearDependencies()
 Remove all dependencies of the loader result. Even initial dependencies and these of other loaders. Consider using `pitch`.
 移除 loader 结果的所有依赖。即使初始的依赖以及其他 loader 添加的。考虑使用`pitch`
 
-### `values` (out)
+### `value`
 
-Pass values to the next loaders `inputValues`. If you know what your result exports if executed as module, set this value here (as a only element array).
-向后续 loader 的`inputValues`传递值。如果你了解资源作为模块执行时输出的结果，在这里设置该值（只是一个数组）
+Pass values to the next loader. If you know what your result exports if executed as module, set this value here (as a only element array).
 
-### `inputValues`
+向后续 loader 传递值。如果你了解资源作为模块执行时输出的结果，在这里设置该值（只是一个数组）
+
+### `inputValue`
 
 Passed from the last loader. If you would execute the input argument as module, consider reading this variable for a shortcut (for performance).
 传自上一个 loader。如果你想将输入参数作为一个模块执行，为了快捷，可以考虑读取这个变量(性能更佳)

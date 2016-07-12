@@ -50,7 +50,7 @@ Many configuration options are mapped from CLI options. I. e. `--debug` maps to 
 
 许多配置选项从CLI选项映射而来。例如，`--debug`映射到`debug: true`，或`--output-library-target`映射为`output.libraryTarget`
 
-You see a list of all options, if you don't pass any option.
+You will see a list of all options if you don't pass any options.
 
 如果你不传递任何选项，你会看到所有选项的列表。
 
@@ -61,7 +61,7 @@ You see a list of all options, if you don't pass any option.
 
 Some plugins are mapped to CLI options. I. e. `--define <string>=<string>` maps to the `DefinePlugin`.
 
-You see a list of all options, if you don't pass any option.
+You will see a list of all options if you don't pass any options.
 
 如果你不传递任何选项，你会看到所有选项的列表。
 
@@ -140,10 +140,15 @@ Show hidden modules. Modules are hidden from output by default when they live in
 
 显示隐藏的模块。当模块位于`["node_modules", "bower_components", "jam", "components"]`，输出时默认被隐藏
 
+#### `--display-exclude`
+
+Exclude modules in the output.
+在输出信息中去除某些模块
+
 ### Profiling
 ### 数据剖析
 
-If you wish to have a more in-depth idea of what is taking how long, you can use the `--profile` switch. This will cause WebPack to display more detailed timing informations. Combine this with the switches above to get a very detailed message and information set, which will contain the timings of your modules.
+If you wish to have a more in-depth idea of what is taking how long, you can use the `--profile` switch. This will cause WebPack to display more detailed timing information. Combine this with the switches above to get a very detailed message and information set, which will contain the timings of your modules.
 
 如果你想深入了解每个步骤所用时长，你可以使用`--profile`开关。这会触发webpack显示更详细的时序信息。结合上述的开关选项来得到非常详细的消息和信息集，其中会包含你的模块的时序信息。
 
@@ -162,7 +167,7 @@ If you wish to have a more in-depth idea of what is taking how long, you can use
 ### Additional configuration options
 ###其他配置选项
 
-When using the CLI it's possible to have the following options in the configuration file. They passed in other ways when using the node.js API.
+When using the CLI it's possible to have the following options in the configuration file. They're passed in other ways when using the node.js API.
 
 当使用CLI时，它可能具有配置文件中的下列选项。当使用node.js API时，会使用其他方式传入配置。
 
@@ -175,7 +180,7 @@ Enter watch mode, which rebuilds on file change.
 
 #### `watchOptions.aggregateTimeout`
 
-Delay the rebuilt after the first change. Value is a time in ms.
+Delay the rebuild after the first change. Value is time in ms.
 
 延迟检测到第一个文件更改信号后重新构建的发生时间。值以ms为单位
 
@@ -191,7 +196,7 @@ number: use polling with specified interval
 
 number: 轮询的指定时间间隔
 
-> Default: `undefined` 
+> Default: `undefined`
 
 #### `stats`
 

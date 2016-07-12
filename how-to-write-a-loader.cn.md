@@ -180,7 +180,7 @@ Example 2 less-loader: The less-loader cannot transform `@import`s to `require`s
 
 例2 less-loader: less-loader 不能将`@import`转换成`require`的形式，因为所有 less 文件需要一次过编译，以便跟踪变量及 mixin。因此，less-loader 使用一份自定义的路径解析逻辑扩展了 less 的编译器。这份自定义的逻辑使用了`this.resolve`来解析拥有模块系统配置的文件（别名化，自定义模块目录，等等...）
 
-If the language only accept relative urls (like css: `url(file)` always means `./file`), there is the `~`-convection to specify references to modules:
+If the language only accept relative urls (like css: `url(file)` always means `./file`), there is the `~`-convention to specify references to modules:
 
 如果该语言只接受相对 url（如 css：`url(file)`总是表示`./file`），还有就是`〜`-对流符以指定对模块的引用：
 

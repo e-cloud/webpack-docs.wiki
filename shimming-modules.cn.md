@@ -11,7 +11,7 @@ On this page all examples with loaders are inlined into `require` calls. This is
 # Importing
 # 导入模块
 
-Useful when a file has dependencies that are not imported via `require()`. 
+Useful when a file has dependencies that are not imported via `require()`.
 
 用于当一个文件存在依赖没有通过`require`导入。
 
@@ -21,7 +21,7 @@ This loader allows you to put some modules or arbitrary JavaScript onto a local 
 
 这个loader可以将某些模块或者任意JavaScript代码，注入成该文件的本地变量。
 
-Examples: 
+Examples:
 
 ##### `file.js` expect a global variable `$` and you have a module `jquery` that should be used.
 ##### `file.js` 需要一个全局变量`$`指向`jquery`模块
@@ -87,7 +87,7 @@ Examples:
 ##### The file sets a property on `window` `window.XModule = ...`.
 ##### 某文件给 window 对象定义了一个属性`window.XModule = ...`
 
-`require("imports?window=>{}!exports?window.XModule!./file.js`
+`require("imports?window=>{}!exports?window.XModule!./file.js")`
 
 
 
@@ -160,12 +160,34 @@ Don't do this unless you really need this. (Better use the ProvidePlugin)
 This loader exposes the exports to a module to the global context.
 这个 loader 将一个模块的导出数据暴露到全局上下文中。
 
-Example: 
+Example:
 
 ##### Expose `file.js` as `XModule` to the global context
 ##### 将 `file.js` 以 `XModule` 暴露到全局上下文
 
 `require("expose?XModule!./file.js")`
+
+Another Example:
+另一个例子：
+
+```
+   require('expose?$!expose?jQuery!jquery');
+
+   ...
+
+   $(document).ready(function() {
+   console.log("hey");
+   })
+
+```
+
+By making Jquery available as a global namespace in our file containing Jquery code or the root file, it's available to use Jquery everywhere in your project. This works very well if you plan to implement Bootstrap in your Webpack project.
+在包含jquery代码的文件内或者根文件中，使 Jquery 在全局命名空间中可用，可以在项目中任意一处使用 Jquery。
+
+**Note:** Using too much global name-spacing will make your app less efficient. If you are planning to use a lot of global namespaces, consider implementing something like [Babel runtime](http://babeljs.io/docs/plugins/transform-runtime/) to your project.
+**注意：**过多全局命名空间注入会使应用变得低效。如果你打算大量全局命名空间注入，考虑在项目中实现象[Babel runtime](http://babeljs.io/docs/plugins/transform-runtime/)的东西。
+
+***
 
 
 

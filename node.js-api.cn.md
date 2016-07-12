@@ -79,23 +79,41 @@ An instance of `Watching` has the following method:
 The `Stats` object exposes these methods:
 `Stats`对象有以下方法：
 
-### `stats.hasErrors`
+### `stats.hasErrors()`
 
 Returns `true` if there were errors while compiling.
 编译时如果有错误返回`true`
 
-### `stats.hasWarnings`
+### `stats.hasWarnings()`
 
 Returns `true` if there were warnings while compiling.
 编译时如果有警告返回`true`
 
 ### `stats.toJson(options)`
 
-Return information as json object
+Return information as JSON object.
 返回 JSON 格式的对象
 
-You can specify the information by the `options` argument: (Boolean)
-可以通过`options`参数指定信息（布尔值）：
+There are a few different logging levels, pass these as `options` (e.g. `stats.toJson("verbose")`):
+存在几个不同的日志级别，可以用下值作为`options`(如 `stats.toJson("verbose")`):
+
+`"none"` (or `false`) output nothing
+`"none"` (或 `false`) 无输出
+
+`"errors-only"` only output when errors happen
+`"errors-only"` 仅输出错误信息
+
+`"minimal"` only output when errors or a new compilation happen
+`"minimal"` 仅当错误或者一次新的 compilation 发生时输出
+
+`"normal"` (or `true`) standard output
+`"normal"` (或 `true`) 标准输出
+
+`"verbose"` output all the information webpack has
+`"verbose"` 输出所有 webpack 包含的信息
+
+For more granular control, pass an object that can have these booleans set:
+更细力度的控制，可以通过`options`对象指定（布尔值）：
 
 `options.context` (string) context directory for request shortening
 `options.context` (字符串) 用来缩短请求的上下文目录
@@ -103,7 +121,7 @@ You can specify the information by the `options` argument: (Boolean)
 `options.hash` add the hash of the compilation
 `options.hash` 加入 compilation 的 hash
 
-`options.version` add webpack version information 
+`options.version` add webpack version information
 `options.version` 加入 webpack 的版本信息
 
 `options.timings` add timing information
@@ -112,8 +130,8 @@ You can specify the information by the `options` argument: (Boolean)
 `options.assets` add assets information
 `options.assets` 加入资源信息
 
-`options.chunks` add chunk information
-`options.chunks` 加入 chunk 信息
+`options.chunks` add chunk information (setting this to `false` allows for a less verbose output)
+`options.chunks` 加入 chunk 信息（设为`false`可以减少冗长输出）
 
 `options.chunkModules` add built modules information to chunk information
 `options.chunkModules` 向 chunk 信息加入构建好的模块信息
@@ -148,9 +166,6 @@ You can specify the information by the `options` argument: (Boolean)
 `options.assetsSort` (string) sort the assets by that field
 `options.assetsSort` （字符串）根据此字段排序资源文件
 
-In `toJson` every flag defaults to `true` (except `chunkModules`). By default it's not sorted.
-`toJson`中每个标记默认为`true`(除了`chunkModules`)，且默认无排序。
-
 Here is an [example of the resulting JSON](https://github.com/webpack/analyse/blob/master/app/pages/upload/example.json).
 这是一个[JSON 结果样例](https://github.com/webpack/analyse/blob/master/app/pages/upload/example.json)。
 
@@ -167,6 +182,22 @@ Returns a formatted string of the result.
 
 `options.colors` With console colors
 `options.colors` 控制台输出带颜色
+
+This is an example of how `stats.toString` can be used:
+下例示范怎么使用`stats.toString`:
+
+``` javascript
+var webpack = require("webpack");
+webpack({
+	// configuration
+}, function(err, stats) {
+        if (err) { throw new gutil.PluginError('webpack:build', err); }
+        gutil.log('[webpack:build]', stats.toString({
+            chunks: false, // Makes the build much quieter
+            colors: true
+        }));
+});
+```
 
 ## error handling
 ## 错误处理

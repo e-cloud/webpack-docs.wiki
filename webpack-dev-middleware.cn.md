@@ -1,6 +1,10 @@
-> Note: The webpack-dev-middleware is for advanced users. See [[webpack-dev-server]] for a ready-to-use solution.
+> Note: The webpack-dev-middleware is for advanced users. See [[webpack-dev-server]] for a ready-to-use solution.<br>
+> Note: For multiple webpack [[configuration]] see [middware](https://github.com/hinell/webpack-middware) or [dev-middleware](https://github.com/kriasoft/webpack-middleware) <br>
+> If you are looking for this middleware for [koa2](https://github.com/koajs/koa/tree/v2.x) ecosystem loaded by HMR support see at [koa-webpack-middleware](https://github.com/leecade/koa-webpack-middleware).<br>
 
-> 注意：webpack-dev-middleware是给高级用户用的。即取即用的解决方案请参见[[webpack-dev-server]]
+> 注意：webpack-dev-middleware是给高级用户用的。即取即用的解决方案请参见[[webpack-dev-server]] <br>
+> 注意：对于多个 webpack [[configuration]] 参见 [middware](https://github.com/hinell/webpack-middware) or [dev-middleware](https://github.com/kriasoft/webpack-middleware) <br>
+> 如果你在找寻支持 HMR 加载的、面向[koa2](https://github.com/koajs/koa/tree/v2.x)生态的中间件，参见[koa-webpack-middleware](https://github.com/leecade/koa-webpack-middleware)
 
 The [webpack-dev-middleware](https://github.com/webpack/webpack-dev-middleware) is a small middleware for a connect-based middleware stack. It uses webpack to compile assets in-memory and serve them.  When a compilation is running every request to the served webpack assets is blocked until we have a stable bundle.
 

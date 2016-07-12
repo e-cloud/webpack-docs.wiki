@@ -121,7 +121,7 @@ Options affecting the output of the compilation. `output` options tell Webpack h
 
 影响编译的输出的选项。`output`选项告诉webpack怎么将编译后的文件写入磁盘。注意，虽然可以有多个`entry`入口点，只能指定一个`output`配置对象
 
-If you use any hashing (`[hash]` or `[chunkhash]`) make sure to have a consistent ordering of modules. Use the `OccurenceOrderPlugin` or `recordsPath`.
+If you use any hashing (`[hash]` or `[chunkhash]`) make sure to have a consistent ordering of modules. Use the `OccurrenceOrderPlugin` or `recordsPath`.
 
 如果要使用任何hash标记(`[hash]` 或 `[chunkhash]`)，请确保模块的排序是一致的。使用`OccurenceOrderPlugin` 或者 `recordsPath`
 
@@ -137,11 +137,11 @@ Specifies the name of each output file on disk. You must **not** specify an abso
   entry: './src/app.js',
   output: {
     filename: 'bundle.js',
-    path: './built'
+    path: __dirname + '/build'
   }
 }
 
-// writes to disk: ./built/bundle.js
+// writes to disk: ./build/bundle.js
 ```
 
 **multiple entries**
@@ -169,11 +169,11 @@ If your configuration creates more than a single "chunk" (as with multiple entry
   },
   output: {
     filename: '[name].js',
-    path: __dirname + '/built'
+    path: __dirname + '/build'
   }
 }
 
-// writes to disk: ./built/app.js, ./built/search.js
+// writes to disk: ./build/app.js, ./build/search.js
 ```
 
 ### `output.path`
@@ -463,7 +463,7 @@ Possible values are:
 `false` - Disable cross-origin loading.
 `false` - 关闭跨域加载
 
-`"anonymous"` - Cross-origin loading is enabled. When using `anonymous` no credentials will be send with the request.
+`"anonymous"` - Cross-origin loading is enabled. When using `anonymous` no credentials will be sent with the request.
 `"anonymous"` - 开启跨域加载。请求不会携带credentials
 
 `"use-credentials"` - Cross-origin loading is enabled and credentials will be send with the request.
@@ -491,7 +491,7 @@ Each item can have these properties:
 
 * `test`: A condition that must be met
 * `exclude`: A condition that must not be met
-* `include`: A condition that must be met
+[none]* `include`: A condition that must be met
 * `loader`: A string of "!" separated loaders
 * `loaders`: An array of loaders as string
 
@@ -531,7 +531,7 @@ module: {
       // try to prefer "include" when possible
 
       // the "loader"
-      loader: "babel-loader"
+      loader: "babel-loader" // or "babel" because webpack adds the '-loader' automatically
     }
   ]
 }
@@ -737,11 +737,14 @@ Check these fields in the `package.json` for suitable files.
 
 > Default: `["webpack", "browser", "web", "browserify", ["jam", "main"], "main"]`
 
+**Note**: This option has been changed to `resolve.mainFields` in webpack 2.
+**注意**: 这个选项在 webpack 2 中被改名为`resolve.mainFields`
+
 ### `resolve.packageAlias`
 
-Check this field in the `package.json` for an object. Key-value-pairs are threaded as aliasing according to [this spec](https://gist.github.com/defunctzombie/4339901)
+Check this field in the `package.json` for an object. Key-value-pairs are threaded as aliasing according to [this spec](https://github.com/defunctzombie/package-browser-field-spec)
 
-在`package.json`检查相应属性对象，键值对会被视为模块引用别名，根据此[规范](https://gist.github.com/defunctzombie/4339901)
+在`package.json`检查相应属性对象，键值对会被视为模块引用别名，根据此[规范](https://github.com/defunctzombie/package-browser-field-spec)
 
 > Not set by default
 
@@ -876,8 +879,9 @@ Enforcing `amd` or `umd` in a external value will break if not compiling as amd/
 * `"webworker"` Compile as WebWorker
 * `"node"` Compile for usage in a node.js-like environment (use `require` to load chunks)
 * `"async-node"` Compile for usage in a node.js-like environment (use `fs` and `vm` to load chunks async)
-* `"node-webkit"` Compile for usage in webkit, uses jsonp chunk loading but also supports builtin node.js modules plus require("nw.gui") (experimental)
+* `"node-webkit"` Compile for usage in webkit, uses jsonp chunk loading but also supports build in node.js modules plus require("nw.gui") (experimental)
 * `"electron"` Compile for usage in [Electron](http://electron.atom.io/) – supports `require`-ing Electron-specific modules.
+* `"electron-renderer"` Compile for electron renderer process, provide a target using `JsonpTemplatePlugin`, `FunctionModulePlugin` for browser environment and `NodeTargetPlugin` and `ExternalsPlugin` for commonjs and electron bulit-in modules. *Note: need `webpack` >= 1.12.15.*
 
 * `"web"` 编译以用于泛浏览器环境（默认）
 * `"webworker"` 编译成webworker
@@ -885,7 +889,7 @@ Enforcing `amd` or `umd` in a external value will break if not compiling as amd/
 * `"async-node"` 编译以用于泛node.js环境（使用`fs` 和 `vm`异步加载分块）
 * `"node-webkit"` 编译以用于 webkit，使用JSONP加载分块，但同样支持node.js内置模块和`require("nw.gui")`（实验性）
 * `"electron"` 编译以用于 [Electron](http://electron.atom.io/) - 支持`require`Electron特有模块
-
+* `"electron-renderer"` 为 electron 渲染进程进行编译。提供了使用`JsonpTemplatePlugin`和`FunctionModulePlugin`的面向浏览器环境的构建目标，以及使用`NodeTargetPlugin`和`ExternalsPlugin`的面向 commonjs 与 electron 内置模块的构建目标
 
 
 ## `bail`
@@ -968,9 +972,9 @@ Choose a developer tool to enhance debugging.
 
 `cheap-module-source-map` - 没有列映射的sourcemap。loader生成的sourcemap会被简化为只有行映射
 
-Prefixing `@`, `#` or `#@` will enforce a pragma style. (Defaults to `#`, recommended)
+Prefixing `@`, `#` or `#@` will enforce a pragma style. (Defaults to `@` in `webpack@1` and `#` in `webpack@2`; using `#` is recommended)
 
-以`@`, `#` 或 `#@`为前缀会强制使用pragma风格的sourcemap。（默认且推荐`#`）
+以`@`, `#` 或 `#@`为前缀会强制使用pragma风格的sourcemap。（`webpack@1`默认使用`@`，`webpack@2`默认为`#`;推荐使用`#`）
 
 Combinations are possible. `hidden`, `inline`, `eval` and pragma style are exclusive.
 组合使用是可以的，只允许`hidden`, `inline`, `eval` 和 pragma 风格
@@ -1031,16 +1035,16 @@ Include polyfills or mocks for various node stuff:
 * `global`: `true` or `false`
 * `process`: `true`, `"mock"` or `false`
 * `Buffer`: `true` or `false`
-* `__filename`: `true` (real filename), `"mock"` (`"/index.js"`) or `false`
-* `__dirname`: `true` (real dirname), `"mock"` (`"/"`) or `false`
+* `__filename`: `true` (real filename relative to the context option), `"mock"` (`"/index.js"`) or `false` (normal node __dirname)
+* `__dirname`: `true` (real dirname relative to the context option), `"mock"` (`"/"`) or `false` (normal node __dirname)
 * `<node buildin>`: `true`, `"mock"`, `"empty"` or `false`
 
 * `console`: `true` 或 `false`
 * `global`: `true` 或 `false`
 * `process`: `true`, `"mock"` 或 `false`
 * `Buffer`: `true` 或 `false`
-* `__filename`: `true` (实际文件名), `"mock"` (`"/index.js"`) 或 `false`
-* `__dirname`: `true` (实际文件名), `"mock"` (`"/"`) 或 `false`
+* `__filename`: `true` (相对于 context 选项的实际文件名), `"mock"` (`"/index.js"`) 或 `false`(正常的 __filename)
+* `__dirname`: `true` (相对于 context 选项的实际文件名), `"mock"` (`"/"`) 或 `false`(正常的__dirname)
 * `<node buildin>`: `true`, `"mock"`, `"empty"` 或 `false`
 
 

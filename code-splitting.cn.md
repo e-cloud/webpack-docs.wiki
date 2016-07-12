@@ -2,7 +2,7 @@ For big web apps it's not efficient to put all code into a single file, especial
 
 对于大型web应用来说，将所有代码都放进一个文件里面是低效的，尤其是有些代码只在某种情况下需要用到。
 
-Webpack has a feature to split your codebase into "chunks" which are loaded on demand. Some other bundlers call them "layers", "rollups", or "fragments". This feature is called "code splitting". 
+Webpack has a feature to split your codebase into "chunks" which are loaded on demand. Some other bundlers call them "layers", "rollups", or "fragments". This feature is called "code splitting".
 
 webpack有个特性可用来将你的代码库分割成chunk（块）以按需加载。其他打包工具将其称为"layers", "rollups", 或者 "fragments"。webpack的这个特性叫作“代码分割”。
 
@@ -77,7 +77,7 @@ Note: It's allowed to omit the callback.
 ### ES6 Modules
 ### ES6 模块
 
-**tldr: Webpack doesn't support es6 modules, use `require.ensure` or `require` directly depending on which module format your transpiler creates.**
+**tl;dr: Webpack doesn't support ES6 modules; use `require.ensure` or `require` directly depending on which module format your transpiler creates.**
 
 **tl;dr(太长不要看)：webpack并不支持es6模块，使用`require.ensure`或`require`中哪一个直接取决于transpiler（转译器）创建的模块格式**
 

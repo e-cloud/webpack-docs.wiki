@@ -7,7 +7,7 @@ webpack 可以为文件的名字添加 hash。发送文件的 loader（worker-lo
 1. Compute a hash of all chunks and add it.
 2. Compute a hash per chunk and add it.
 1. 计算所有 chunk 的总体 hash
-2. 计算每个 chunk 的独立 hash 
+2. 计算每个 chunk 的独立 hash
 
 ## Option 1: One hash for the bundle
 ## 选项 1： bundle 只有一个 hash
@@ -61,7 +61,7 @@ plugins: [
   function() {
     this.plugin("done", function(stats) {
       require("fs").writeFileSync(
-        path.join(__dirname, "...", "stats.json"),
+        path.join(__dirname, "..", "stats.json"),
         JSON.stringify(stats.toJson()));
     });
   }

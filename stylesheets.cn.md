@@ -12,7 +12,7 @@ Install the loaders from npm.
 
 从npm安装loader
 
-``` text
+```text
 npm install style-loader css-loader --save-dev
 ```
 
@@ -37,14 +37,14 @@ Here is a configuration example that enables `require()` css:
 
 > 对于编译成css的语言，参见对于loader的配置样例。它们可以串联使用。
 
-Keep in mind that it's difficult to manage the execution order of modules, so design your stylesheets so that order doesn't matter. (But you can rely on the order in one css file.)
+Keep in mind that it's difficult to manage the execution order of modules, so design your stylesheets so that order doesn't matter. (But you can rely on the order within a given CSS file.)
 
-记住，管理模块的执行顺序是很难的，所以样式表要设计成顺序无关的。（但你可以依赖一个css文件内的样式顺序）
+记住，管理模块的执行顺序是很难的，所以样式表要设计成顺序无关的。（但你可以依赖一个给定css文件内的样式顺序）
 
 ## using css
 ## 使用css
 
-``` javascript
+```javascript
 // in your modules just require the stylesheet
 // This has the side effect that a <style>-tag is added to the DOM.
 require("./stylesheet.css");
@@ -99,7 +99,7 @@ This examples shows multiple entry points, but also works with a single entry po
 
 这展现了多个入口点的案例，但也适用于单入口点。
 
-``` javascript
+```javascript
 // webpack.config.js
 var ExtractTextPlugin = require("extract-text-webpack-plugin");
 module.exports = {
@@ -151,7 +151,7 @@ You'll get these output files:
 
 To use the second mode you just need to set the option `allChunks` to `true`:
 
-``` javascript
+```javascript
 // ...
 module.exports = {
 	// ...
@@ -167,11 +167,12 @@ You'll get these output files:
 
 你会得到这些输出文件：
 
-* `posts.js` `posts.css`
-* `post.js` `post.css`
-* `about.js` `about.css`
+* `posts.js`
+* `post.js`
+* `about.js`
 * `1.js` `2.js` (don't contain embedded styles)
 * `1.js` `2.js` (不包含嵌入样式)
+* `style.css`
 
 ## styles in commons chunk
 ## 公共块中的样式
@@ -180,7 +181,7 @@ You can use a separate css file in combination with the `CommonsChunkPlugin`. In
 
 你可以结合使用`CommonsChunkPlugin`分离css文件。下面这个例子公共块的css也被生成了。
 
-``` javascript
+```javascript
 // ...
 module.exports = {
 	// ...

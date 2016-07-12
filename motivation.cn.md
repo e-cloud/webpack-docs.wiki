@@ -1,12 +1,12 @@
 Today's websites are evolving into web apps:
 当今的网站正演变成 web app：
 
-* More and more JavaScript is in a page.
-* You can do more stuff in modern browsers.
+* More and more JavaScript is being used.
+* Modern browsers are offering a wider range of interfaces.
 * Fewer full page reloads → even more code in a page.
 
-* 页面中越来越多的JavaScript代码
-* 在现代浏览器中我们可以做的越来越多
+* 越来越多的JavaScript代码被使用
+* 在现代浏览器中提供了广泛的接口
 * 更少的整页刷新 → 意味着更多的页面代码
 
 As a result there is a **lot** of code on the client side!
@@ -39,7 +39,7 @@ There are multiple standards for how to define dependencies and export values:
 ## `<script>`-tag style
 ## `<script>` 标签风格
 
-This is the way you would handle a modularized code base if you didn't use a module system.
+This is how you would handle a modularized code base if you didn't use a module system.
 
 如果不使用一个模块系统，一般你会这样处理一个模块化的代码库。
 
@@ -88,18 +88,18 @@ It's used on server-side by [node.js](http://nodejs.org).
 #### Pros
 #### 优点
 
-* Server-side modules can be reused
-* There are already many modules in this style (npm)
-* very simple and easy to use.
+* Server-side modules can be reused.
+* There are already many modules written in this style (npm).
+* Very simple and easy to use.
 
 - 重用服务端模块
-- npm 上已经有很多这种模块
+- npm 上已经有很多这种风格书写的模块
 - 简单且易于使用
 
 #### Cons
 #### 缺点
 
-* blocking calls do not apply well on networks. Network requests are asynchronous.
+* Blocking calls do not apply well on networks. Network requests are asynchronous.
 * No parallel require of multiple modules
 
 - 阻塞式请求不适用于网络环境，网络请求是异步的
@@ -125,7 +125,7 @@ It's used on server-side by [node.js](http://nodejs.org).
 
 [`异步模块定义`](https://github.com/amdjs/amdjs-api/wiki/AMD)
 
-Other module systems (for the browser) had problems with the synchronous `require` (CommonJs) and introduced an asynchronous version (and a way to define modules and exporting values):
+Other module systems (for the browser) had problems with the synchronous `require` (CommonJS) and introduced an asynchronous version (and a way to define modules and exporting values):
 
 其他（基于浏览器的）模块系统不能使用同步的`require`(CommonJs)，而引入了一个异步版本（以及一种定义模块和输出值的方案）
 
@@ -139,7 +139,7 @@ define("mymodule", ["dep1", "dep2"], function(d1, d2) {
 #### Pros
 #### 优点
 
-* Fits to the asynchronous request style in networks.
+* Fits the asynchronous request style in networks.
 * Parallel loading of multiple modules.
 
 - 适合异步的网络请求
@@ -163,11 +163,11 @@ define("mymodule", ["dep1", "dep2"], function(d1, d2) {
 * [require.js](http://requirejs.org/) - 客户端
 * [curl](https://github.com/cujojs/curl) - 客户端
 
-Read more about [[CommonJs]] and [[AMD]].
+Read more about [[CommonJS]] and [[AMD]].
 
-更多可参考 [[CommonJs]] and [[AMD]].
+更多可参考 [[CommonJS]] and [[AMD]].
 
-## ES6 modules
+## ES6 Modules
 ### ES6 模块
 
 EcmaScript6 adds some language constructs to JavaScript, which form another module system.
@@ -201,7 +201,7 @@ module "localModule" {}
 ## Unbiased solution
 ### 统一解决方案
 
-Give the developer the choice of the module style. Allow existing code to work. Make it easy to add custom module styles.
+Let the developer choose their module style. Allow existing codebases and packages to work. Make it easy to add custom module styles.
 
 开发者可自主选择模块风格，兼容已有代码，易于增加自定义模块风格。
 
@@ -255,13 +255,13 @@ A more flexible transferring would be better. A compromise between the extremes 
 
 → 编译模块时，将模块集拆分成多个更小的批次（分块）
 
-We get multiple smaller requests. Chunks with modules that are not required initially are only requested on demand. The initial request doesn't contain your complete code base and is smaller.
+This allows for multiple smaller, faster requests. The chunks with modules that are not required initially can be loaded on demand. This speeds up the initial load but still lets you grab more code when it will actually be used.
 
-这样，将得到多个更小的请求。一开始不需要的块都将是按需加载。初始请求中不包含完整的代码库，从而更小。
+这样允许多个更小更快的请求。一开始不需要的 chunk 可以按需加载。这样加速了初始加载，但又可以在需要的时候拉取更多代码。
 
-The "split points" are up to the developer and optional.
+The "split points" are up to the developer.
 
-「拆分点」是可选的，并且可以由开发者自定义。
+「拆分点」由开发者自定义。
 
 → A big code base is possible!
 
@@ -279,9 +279,9 @@ Read more about [[Code Splitting]].
 # Why only JavaScript?
 # 干嘛只用于 JavaScript ?
 
-Why should a module system only help the developer with JavaScript? There are many other static resources that need to be handled:
+Why should a module system only help the developer with JavaScript? There are many other resources that need to be handled:
 
-为什么仅给 JavaScript 开发者提供模块系统？实际上还有很多别的静态资源需要处理，如：
+为什么仅给 JavaScript 开发者提供模块系统？实际上还有很多别的资源需要处理，如：
 
 * stylesheets
 * images
@@ -295,7 +295,7 @@ Why should a module system only help the developer with JavaScript? There are ma
 - html 模板
 - 等等
 
-And also:
+Or translated/processed:
 
 * coffeescript → javascript
 * elm → javascript
@@ -304,7 +304,7 @@ And also:
 * i18n files → something
 * etc.
 
-另外还有：
+或者是转译或处理：
 
 * coffeescript → javascript
 * elm → javascript
@@ -336,20 +336,20 @@ Read more about [[Using loaders]] and [[Loaders]].
 # Static analysis
 ## 静态分析
 
-When compiling all the modules a static analysis tries to find dependencies.
+When compiling all these modules, a static analysis tries to find its dependencies.
 
-Traditionally this could only find simple stuff without expression, but i.e. `require("./template/" + templateName + ".jade")` is a common construct.
+Traditionally this could only find simple stuff without expression, but `require("./template/" + templateName + ".jade")` is a common construct.
 
 Many libraries are written in different styles. Some of them are very weird...
 
 在编译所有模块时，会尝试用静态分析来获取依赖关系。
 
-一般来说，这只能找到没有表达式的简单形式，但像 `require("./template/" + templateName + ".jade")` 确实一种常见的用法。
+一般来说，这只能找到没有表达式的简单形式，但像 `require("./template/" + templateName + ".jade")` 确实是一种常见的用法。
 
 不同的代码库往往使用不同的风格，其中不少的风格还是比较怪异的……
 
 ## Strategy
-A clever parser would allow most existing code to run. If the developer does something weird it would try to find the most compatible solution.
+A clever parser would allow most existing code to run. If the developer does something weird， it would try to find the most compatible solution.
 
 ### 策略
 

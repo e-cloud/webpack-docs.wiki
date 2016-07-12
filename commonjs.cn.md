@@ -6,11 +6,11 @@ This is achieved by forcing modules to explicitly export those variables it want
 
 这一目标的达成，是通过强制每个模块都必需显式地向外导出欲暴露出去的变量，以及定义了引用其它模块后能正确运行的方式。
 
-To achieve this CommonJS give you two tools:
+To achieve this CommonJS gives you two tools:
 为了达到这一目的，CommonJS 提供了两个工具：
 
 1. the `require()` function, which allows to import a given module into the current scope.
-2. the `module` object, which allows to export something from the current scope.
+2. the `module` object, which allows you to export something from the current scope.
 
 1. `require` 函数，允许将给定的模块引入到当前作用域
 2. `module` 对象，用于从当前作用域导出数据

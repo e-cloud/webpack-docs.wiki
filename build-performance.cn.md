@@ -21,11 +21,11 @@ With [`noParse`](http://webpack.github.io/docs/configuration.html#module-noparse
 
 # Hints from build stats 构建状态数据的提示
 
-There is an [analyse tool](http://webpack.github.io/analyse/) which visualise your build and also provides some hint how build size and build performance can be optimized.
+There is an [analyse tool](http://webpack.github.io/analyse/) which can perform a detailed analysis and provide useful information on how to optimize your build size and performance.
 
 You can generate the required JSON file by running `webpack --profile --json > stats.json`
 
-有个[分析工具](http://webpack.github.io/analyse/)用来可视化构建结果，还提供了关于如何优化构建规模和构建性能的一些提示。
+有个[分析工具](http://webpack.github.io/analyse/)可以对构建进行详细分析并提供关于如何优化构建尺寸以及构建性能的有用信息。
 
 你可以通过运行`webpack --profile --json > stats.json`生成所需的JSON文件
 

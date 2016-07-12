@@ -302,7 +302,7 @@ compilation.plugin('optimize-chunks', function(chunks) {
         //chunks have circular references to their modules
         chunk.modules.forEach(function (module){
             //module.loaders, module.rawRequest, module.dependencies, etc.
-        }); 
+        });
     });
 });
 ```
@@ -411,7 +411,7 @@ compilation.plugin("optimize-chunk-assets", function(chunks, callback) {
 
 #### `after-optimize-chunk-assets(chunks: Chunk[])`
 
-The chunk assets have been optimized. Here's an example plugin from [@boopathi](https://github.com/boopathi) that outputs exactly what went into each chunk.  
+The chunk assets have been optimized. Here's an example plugin from [@boopathi](https://github.com/boopathi) that outputs exactly what went into each chunk.
 chunk 的资源优化已完成。下面来自[@boopathi](https://github.com/boopathi)的样例插件，输出了真正写入每个 chunk 的东西。
 
 ```javascript
@@ -446,36 +446,39 @@ The assets are stored in `this.assets`.
 The assets has been optimized.
 资源优化已完成。
 
-#### `build-module`
+#### `build-module(module)`
 
 Before a module build has started.
 一个模块构建开始之前。
 
 ```javascript
-compilation.plugin('build-module', function(){
+compilation.plugin('build-module', function(module){
     console.log('build module');
+    console.log(module);
 });
 ```
 
-#### `succeed-module`
+#### `succeed-module(module)`
 
 A module has been built successfully.
 一个模块构建成功。
 
 ```javascript
-compilation.plugin('succeed-module', function(){
+compilation.plugin('succeed-module', function(module){
     console.log('succeed module');
+    console.log(module);
 });
 ```
 
-#### `failed-module`
+#### `failed-module(module)`
 
 The module build has failed.
 模块构建失败。
 
 ```javascript
-compilation.plugin('failed-module', function(){
+compilation.plugin('failed-module', function(module){
     console.log('failed module');
+    console.log(module);
 });
 ```
 
@@ -516,7 +519,7 @@ parser 实例接收一个字符串及回调，如果存在匹配的话，会返�
 ```javascript
 compiler.parser.plugin("var rewire", function (expr) {
     //if you original module has 'var rewire'
-    //you now have a handle on the expresssion object   
+    //you now have a handle on the expresssion object
     return true;
 });
 ```
@@ -615,8 +618,8 @@ Plugins are allowed to modify the object or to pass a new similar object to the 
 
 #### `after-resolve(data)` async waterfall
 
-After the factory has resolved the request. The `data` object has this properties:
-在工厂成功解析请求后。`data`对象用于下列属性：
+After the factory has resolved the request. The `data` object has these properties:
+在工厂成功解析请求后。`data`对象拥有下列属性：
 
 * `request` The resolved request. It acts as an identifier for the NormalModule.
 * `userRequest` The request the user entered. It's resolved, but does not contain pre or post loaders.

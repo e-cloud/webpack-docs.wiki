@@ -17,9 +17,9 @@ As you already know (if you've read the remaining docs) webpack gives your modul
 
 如果阅读了剩下的文档，那么将了解到，webpack 给每个模块和分块分配了 id 来识别它们。webpack 可以通过下面的简单配置给_常用的模块_分配最简短的 id （来进行优化）：
 
-`--optimize-occurence-order` resp. `new webpack.optimize.OccurenceOrderPlugin()`
+`--optimize-occurrence-order` resp. `new webpack.optimize.OccurrenceOrderPlugin()`
 
-`--optimize-dedupe` 对应 `new webpack.optimize.DedupePlugin()`
+`--optimize-occurrence-order` 对应. `new webpack.optimize.OccurrenceOrderPlugin()`
 
 The entry chunks have higher priority for file size.
 
@@ -69,9 +69,9 @@ You may have split the app into multiple chunks, which are loaded at your router
 
 你可能已经把应用代码分离成了多个根据路由来加载的分块，其中入口块只包含了路由和一些依赖库而没有实质内容。这个做法对于应用中的浏览切换是挺好的，只是初始页面有两个网络请求：路由和当前页的应用代码。
 
-If you use the HTML5 History API to reflect the current content page in the URL, your server can know which content page will be requested by the client code. To save round trips the server can include the content chunk in the response: This is possible by just adding it as script tag. The browser will load both chunks parallel.
+If you use the HTML5 History API to reflect the current content page in the URL, your server can know which content page will be requested by the client code. To save round trips to the server you can include the content chunk in the response: This is possible by just adding it as script tag. The browser will load both chunks parallel.
 
-如果你使用了 HTML5 的 History API 通过 url 映射页面内容，那么服务端就能根据 url 来知道请求具体是单页应用中的哪一个页面。为节省网络通信，服务器可以直接在响应中包含请求页面的内容分块：通过增添 script 标签可以做到。这样，浏览器会并行加载分块。
+如果你使用了 HTML5 的 History API 通过 url 映射页面内容，那么服务端就能根据 url 来知道请求具体是单页应用中的哪一个页面。为节省与服务器来回通信，可以直接在响应中包含请求页面的内容分块：通过增添 script 标签可以做到。这样，浏览器会并行加载分块。
 
 ``` html
 <script src="entry-chunk.js" type="text/javascript" charset="utf-8"></script>
